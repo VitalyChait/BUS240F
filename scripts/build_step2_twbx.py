@@ -16,7 +16,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STARTER_TWBX = REPO_ROOT / "BUS240F_Final_Project_Starter.twbx"
-OUTPUT_TWBX = REPO_ROOT / "Vitaly_Chait_Final_Project_Workbook.twbx"
+OUTPUT_TWBX = REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Final_Project_Workbook.twbx"
 DATA_DIR = REPO_ROOT / "Data"
 
 DS_NAME = "federated.1uzq3s41802ykr10f4fc80617xzf"
@@ -703,7 +703,7 @@ def build_workbook() -> None:
         title_text="01c Representative Source Verification - Option L01_A (2026-06-08 Complete vs. 2026-06-29 Missing)",
         caption_text=(
             "Filter: Option Id = L01_A and Week Start in {2026-06-08, 2026-06-29}. Confirms exact CSV parity: 2026-06-08 = Complete (1,175 passages); "
-            "2026-06-29 = Missing (1 scheduled record, blank observed passages)."
+            "2026-06-29 = Missing (1 scheduled record, blank observed passages; snapshot L01_B stayed open at 1,068 on 06-29 and 2,237 on L01_A's missing 08-24, r=0.9923)."
         ),
         dep_columns=ws1c_cols,
         dep_instances=ws1c_cis,
@@ -744,8 +744,8 @@ def build_workbook() -> None:
         name="02 Build the Decision",
         title_text="02 Primary Decision View - Observed Mean vs. Median Weekly Passages by Budget Tier (All 12 Options)",
         caption_text=(
-            "Units: Passage events / 20-hr Tue-Sat week (Jun 8 - Sep 27, 2026). Ranked by observed mean within Within Budget (True <= $18,000, n=8 vs. Over-Budget, n=4). "
-            "Missing weeks (8 total) left blank & excluded from denominators. Tooltip includes Weekly SD, Weekly CV%, Fixed Cost via MIN(), and Complete Weeks n."
+            "Primary All-Option Screen (Jun 8 - Sep 27, 2026; passage events / 20-hr Tue-Sat week). Ranked by observed mean within Within Budget (True <= $18,000, n=8 vs. Over-Budget, n=4); "
+            "8 Missing weeks kept blank & excluded from denominators. Recommends L01_A ($18,000), with L04_A ($17,500, CV=14.59%) as conditional stability backup."
         ),
         dep_columns=ws2_cols,
         dep_instances=ws2_cis,
@@ -898,8 +898,8 @@ def build_workbook() -> None:
         name="04 Shared-Week Sensitivity Test",
         title_text="04 Shared 10-Week Affordable Sensitivity Test (All 8 Affordable Options Observed Simultaneously)",
         caption_text=(
-            "Filter: 8 Affordable Options <= $18,000; excludes 6 weeks with >=1 affordable missing record (2026-06-22, 06-29, 07-20, 08-10, 08-24, 09-07). "
-            "L04_A overtakes L01_A (1,449.70 vs 1,407.00); L06_B jumps to 1,619.10 only because excluded dates drop 5 of L06_B's 7 slowest weeks while retaining both spikes."
+            "Filter: 8 Affordable Options <= $18,000; excludes 6 weeks with >=1 affordable missing record (06-22, 06-29, 07-20, 08-10, 08-24, 09-07). "
+            "L04_A overtakes L01_A (1,449.70 vs 1,407.00) because 07-20 & 08-10 drop due to unrelated L02_B/L03_A; L06_B jumps to 1,619.10 by cutting 5 of its 7 slowest weeks."
         ),
         dep_columns=ws4_cols,
         dep_instances=ws4_cis,
@@ -943,10 +943,10 @@ def build_workbook() -> None:
     )
     ws4b = build_worksheet(
         name="04b Pairwise L01_A vs L04_A (12 Wk)",
-        title_text="04b Direct Pairwise Head-to-Head - L01_A vs. L04_A Across All 12 Shared Complete Weeks",
+        title_text="04b Primary Pairwise Head-to-Head - L01_A vs. L04_A Across All 12 Shared Complete Weeks",
         caption_text=(
-            "Filter: L01_A and L04_A across the 12 weeks where BOTH are complete (excludes only 06-22, 06-29, 08-24, 09-07; keeps 07-20 & 08-10 dropped by unrelated sites in 10-wk view). "
-            "Direct pairwise result restores L01_A's lead: 1,482.08 Mean (1,512.50 Med) vs. L04_A 1,388.25 Mean (1,407.00 Med)."
+            "Primary Finalist Check: L01_A and L04_A across all 12 weeks where BOTH are complete (excludes only 06-22, 06-29, 08-24, 09-07; keeps 07-20 & 08-10 dropped by L02_B/L03_A in 10-wk view). "
+            "L01_A leads 1,482.08 Mean (1,512.50 Med) vs. L04_A 1,388.25 Mean (1,407.00 Med), while weekly wins split 6-6 (median diff -1.50, SE = 132.17)."
         ),
         dep_columns=ws4b_cols,
         dep_instances=ws4b_cis,

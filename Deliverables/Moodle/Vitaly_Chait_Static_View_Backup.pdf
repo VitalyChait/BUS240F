@@ -62,7 +62,7 @@ endobj
 endobj
 9 0 obj
 <<
-/Author (Vitaly Chait) /CreationDate (D:20261119131627-05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261119131627-05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+/Author (Vitaly Chait) /CreationDate (D:20261130001729-05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261130001729-05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (unspecified) /Title (BUS 240F Static View Backup \(4 Decisive Views\) - Vitaly Chait) /Trapped /False
 >>
 endobj
@@ -73,7 +73,7 @@ endobj
 endobj
 11 0 obj
 <<
-/Length 50580
+/Length 50644
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1596,7 +1596,7 @@ BT 1 0 0 1 364.7405 239 Tm (True) Tj T* ET
 BT 1 0 0 1 420.2748 239 Tm (14) Tj T* ET
 BT 1 0 0 1 467.2748 239 Tm (16) Tj T* ET
 BT 1 0 0 1 530.5114 239 Tm (21,140) Tj T* ET
-BT 1 0 0 1 561 239 Tm (2026-06-29, 2026-08-24) Tj T* ET
+BT 1 0 0 1 561 239 Tm (2026-06-29 \(L01_B=1,068\), 2026-08-24 \(L01_B=2,237\)) Tj T* ET
 .886275 .909804 .941176 RG
 n 30 235 m 762 235 l S
 .972549 .980392 .988235 rg
@@ -1628,7 +1628,7 @@ BT 1 0 0 1 364.7405 212 Tm (True) Tj T* ET
 BT 1 0 0 1 420.2748 212 Tm (14) Tj T* ET
 BT 1 0 0 1 467.2748 212 Tm (16) Tj T* ET
 BT 1 0 0 1 530.5114 212 Tm (19,619) Tj T* ET
-BT 1 0 0 1 561 212 Tm (2026-06-22, 2026-09-07) Tj T* ET
+BT 1 0 0 1 561 212 Tm (2026-06-22 \(L04_B=1,538\), 2026-09-07 \(L04_B=1,144\)) Tj T* ET
 .886275 .909804 .941176 RG
 n 30 208 m 762 208 l S
 .972549 .980392 .988235 rg
@@ -1780,7 +1780,7 @@ endstream
 endobj
 12 0 obj
 <<
-/Length 17611
+/Length 17587
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -2311,8 +2311,8 @@ B*
 BT /F2 7.8 Tf 9.36 TL ET
 BT 1 0 0 1 40 82.5 Tm (Key Decision Readout & Metric Glossary:) Tj T* ET
 BT /F1 7.2 Tf 8.64 TL ET
-BT 1 0 0 1 40 70.5 Tm (- Primary Recommendation: L01_A \(Cedar Walk, Win A, $18,000, n=14\) leads affordable Mean \(1,510.00\) and Median \(1,535.00\) within the $18,000 budget cap.) Tj T* ET
-BT 1 0 0 1 40 58.5 Tm (- Credible Alternatives: L04_A \(Birch Arcade, Win A, $17,500, n=14; Mean 1,401.36, Med 1,424.50, CV 14.59%\) & L06_B \(Aspen Court, Win B, $16,000, n=15; Mean 1,429.27, Med 1,327.00, CV 32.93%\).) Tj T* ET
+BT 1 0 0 1 40 70.5 Tm (- Overall Recommendation: Authorize L01_A \(Cedar Walk, Win A, $18,000, n=14; Primary Full 1,510.00 & 12-Wk Pairwise 1,482.08\) for maximum 4-wk exposure.) Tj T* ET
+BT 1 0 0 1 40 58.5 Tm (- Alternatives & Conditional Backup: L04_A \($17,500, n=14; Mean 1,401.36, CV 14.59%\) if prioritizing $500 savings + steadier ops \(6-6 tie; 10-Wk 1,449.70\); L06_B CV=32.93%.) Tj T* ET
 BT 1 0 0 1 40 46.5 Tm (- Glossary & Workbook Parity: n = complete weeks; SD = Std Dev; CV = SD/Mean; IQR = PERCENTILE.INC \(Tableau boxplots: 485 & 309\); Tableau Sheets 02 & 02b mirror bars & metrics.) Tj T* ET
  
 endstream
@@ -3132,7 +3132,7 @@ endstream
 endobj
 14 0 obj
 <<
-/Length 15553
+/Length 16981
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -3151,31 +3151,31 @@ h
 f*
 1 1 1 rg
 BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 40 580 Tm (Static View 4 of 4: Consequential Sensitivity Analysis - Multi-Regime Comparison & Outlier Trimming \(8 Affordable Options\)) Tj T* ET
+BT 1 0 0 1 40 580 Tm (Static View 4 of 4: Consequential Sensitivity Analysis - Primary Pairwise vs. Shared-Week & Outlier Regimes \(8 Affordable Options\)) Tj T* ET
 BT /F1 7.4 Tf 8.88 TL ET
 .796078 .835294 .882353 rg
-BT 1 0 0 1 40 568 Tm (Units: Passage events / 20-hr Tue-Sat week \(Jun 8 - Sep 27, 2026\) | Subsets: Full Observed \(n=14-16\), Shared 10-Wk \(n=10\), Shared 9-Wk \(n=9\), Late 4-Wk, & L06_B Spike-Trimmed \(n=13\)) Tj T* ET
+BT 1 0 0 1 40 568 Tm (Units: Passage events / 20-hr Tue-Sat week \(Jun 8 - Sep 27, 2026\) | Primary Full \(n=14-16\) & 12-Wk Pairwise \(n=12\) vs. 10-Wk \(n=10\), 9-Wk \(n=9\), Late 4-Wk, & Trimmed L06_B) Tj T* ET
 1 1 1 rg
 .796078 .835294 .882353 RG
 .8 w
 n
-34 287 m
-758 287 l
-760.2112 287 762 288.7888 762 291 c
+34 292 m
+758 292 l
+760.2112 292 762 293.7888 762 296 c
 762 548 l
 762 550.2112 760.2112 552 758 552 c
 34 552 l
 31.7888 552 30 550.2112 30 548 c
-30 291 l
-30 288.7888 31.7888 287 34 287 c
+30 296 l
+30 293.7888 31.7888 292 34 292 c
 h
 B*
 .105882 .211765 .364706 rg
 BT /F2 9.8 Tf 11.76 TL ET
-BT 1 0 0 1 38 539 Tm (Sensitivity Chart: Mean Weekly Passages Across Subset & Outlier Regimes \(Top Affordable Options\)) Tj T* ET
+BT 1 0 0 1 38 539 Tm (Sensitivity Chart: Mean Weekly Passages Across Primary Pairwise, Shared-Week & Outlier Regimes) Tj T* ET
 .392157 .454902 .545098 rg
-BT /F1 7.5 Tf 9 TL ET
-BT 1 0 0 1 38 529.5 Tm (Units: Passage events / 20-hr week | Compares Full \(n=14-15\), Shared 10-Wk \(n=10\), Shared 9-Wk \(n=9\), Late 4-Wk \(L04_A n=3, others n=4\), & Spike-Trimmed L06_B \(n=13\)) Tj T* ET
+BT /F1 7.35 Tf 8.82 TL ET
+BT 1 0 0 1 38 529.5 Tm (Units: Passage events / 20-hr week | Primary Full \(n=14-15\) & 12-Wk Pairwise \(n=12, excl 4 wks\) vs. 10-Wk \(n=10\), 9-Wk \(n=9\), Late 4-Wk, & Trimmed L06_B) Tj T* ET
 .121569 .380392 .552941 rg
 n 38 518.5 8 5.5 re f*
 .117647 .160784 .231373 rg
@@ -3207,342 +3207,374 @@ BT /F1 7.2 Tf 8.64 TL ET
 BT 1 0 0 1 49 509.5 Tm (L06_B Spike-Trimmed \(n=13, excludes 07-06=2,422 & 08-17=2,343 -> Mean 1,282.62\)) Tj T* ET
 .886275 .909804 .941176 RG
 .5 w
-n 66 315 m 748 315 l S
+n 66 320 m 748 320 l S
 .392157 .454902 .545098 rg
 BT /F1 7.2 Tf 8.64 TL ET
-BT 1 0 0 1 43.9856 313 Tm (1,000) Tj T* ET
+BT 1 0 0 1 43.9856 318 Tm (1,000) Tj T* ET
 .886275 .909804 .941176 RG
 .5 w
-n 66 350.3846 m 748 350.3846 l S
+n 66 354.4231 m 748 354.4231 l S
 .392157 .454902 .545098 rg
 BT /F1 7.2 Tf 8.64 TL ET
-BT 1 0 0 1 43.9856 348.3846 Tm (1,150) Tj T* ET
+BT 1 0 0 1 43.9856 352.4231 Tm (1,150) Tj T* ET
 .886275 .909804 .941176 RG
 .5 w
-n 66 385.7692 m 748 385.7692 l S
+n 66 388.8462 m 748 388.8462 l S
 .392157 .454902 .545098 rg
 BT /F1 7.2 Tf 8.64 TL ET
-BT 1 0 0 1 43.9856 383.7692 Tm (1,300) Tj T* ET
+BT 1 0 0 1 43.9856 386.8462 Tm (1,300) Tj T* ET
 .886275 .909804 .941176 RG
 .5 w
-n 66 421.1538 m 748 421.1538 l S
+n 66 423.2692 m 748 423.2692 l S
 .392157 .454902 .545098 rg
 BT /F1 7.2 Tf 8.64 TL ET
-BT 1 0 0 1 43.9856 419.1538 Tm (1,450) Tj T* ET
+BT 1 0 0 1 43.9856 421.2692 Tm (1,450) Tj T* ET
 .886275 .909804 .941176 RG
 .5 w
-n 66 456.5385 m 748 456.5385 l S
+n 66 457.6923 m 748 457.6923 l S
 .392157 .454902 .545098 rg
 BT /F1 7.2 Tf 8.64 TL ET
-BT 1 0 0 1 43.9856 454.5385 Tm (1,600) Tj T* ET
+BT 1 0 0 1 43.9856 455.6923 Tm (1,600) Tj T* ET
 .886275 .909804 .941176 RG
 .5 w
-n 66 491.9231 m 748 491.9231 l S
+n 66 492.1154 m 748 492.1154 l S
 .392157 .454902 .545098 rg
 BT /F1 7.2 Tf 8.64 TL ET
-BT 1 0 0 1 43.9856 489.9231 Tm (1,750) Tj T* ET
+BT 1 0 0 1 43.9856 490.1154 Tm (1,750) Tj T* ET
+.105882 .211765 .364706 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 99.49183 310 Tm (Full Observed) Tj T* ET
 .117647 .160784 .231373 rg
-BT /F2 7.3 Tf 8.76 TL ET
-BT 1 0 0 1 109.8581 305 Tm (Full Observed) Tj T* ET
-BT /F1 6.8 Tf 8.16 TL ET
-BT 1 0 0 1 119.3658 297 Tm (\(n=14-15\)) Tj T* ET
+BT /F1 6.5 Tf 7.8 TL ET
+BT 1 0 0 1 95.65358 302 Tm (\(Primary, n=14-15\)) Tj T* ET
 .121569 .380392 .552941 rg
-n 75.7 315 25.5 120.3077 re f*
+n 72.23333 320 22 117.0385 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 76.3848 437.8077 Tm (1,510.00) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 71.94653 439.5385 Tm (1,510.00) Tj T* ET
 .054902 .486275 .482353 rg
-n 106.2 315 25.5 94.67979 re f*
+n 98.63333 320 22 92.10697 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 106.8848 412.1798 Tm (1,401.36) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 98.34653 414.607 Tm (1,401.36) Tj T* ET
 .85098 .466667 .023529 rg
-n 136.7 315 25.5 101.2637 re f*
+n 125.0333 320 22 98.51196 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 137.3848 418.7637 Tm (1,429.27) Tj T* ET
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 124.7465 421.012 Tm (1,429.27) Tj T* ET
 .290196 .419608 .509804 rg
-n 167.2 315 25.5 76.83887 re f*
+n 151.4333 320 22 74.75086 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 167.8848 394.3389 Tm (1,325.73) Tj T* ET
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 151.1465 397.2509 Tm (1,325.73) Tj T* ET
 .972549 .980392 .988235 rg
-n 202.4 315 136.4 184 re f*
+n 179.6667 320 113.6667 179 re f*
+.105882 .211765 .364706 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 211.0165 310 Tm (12-Wk Pairwise) Tj T* ET
 .117647 .160784 .231373 rg
-BT /F2 7.3 Tf 8.76 TL ET
-BT 1 0 0 1 246.4626 305 Tm (Shared 10-Wk) Tj T* ET
-BT /F1 6.8 Tf 8.16 TL ET
-BT 1 0 0 1 243.2912 297 Tm (\(Affordable, n=10\)) Tj T* ET
+BT /F1 6.5 Tf 7.8 TL ET
+BT 1 0 0 1 206.613 302 Tm (\(Primary H2H, n=12\)) Tj T* ET
 .121569 .380392 .552941 rg
-n 212.1 315 25.5 96.01026 re f*
+n 212.3 320 22 110.6312 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 212.7848 413.5103 Tm (1,407.00) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 212.0132 433.1312 Tm (1,482.08) Tj T* ET
 .054902 .486275 .482353 rg
-n 242.6 315 25.5 106.0831 re f*
+n 238.7 320 22 89.0984 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 243.2848 423.5831 Tm (1,449.70) Tj T* ET
-.85098 .466667 .023529 rg
-n 273.1 315 25.5 146.0441 re f*
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 238.4132 411.5984 Tm (1,388.25) Tj T* ET
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 273.7848 463.5441 Tm (1,619.10) Tj T* ET
-.290196 .419608 .509804 rg
-n 303.6 315 25.5 71.73641 re f*
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 327.0212 310 Tm (Shared 10-Wk) Tj T* ET
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 304.2848 389.2364 Tm (1,304.10) Tj T* ET
-.117647 .160784 .231373 rg
-BT /F2 7.3 Tf 8.76 TL ET
-BT 1 0 0 1 384.892 305 Tm (Shared 9-Wk) Tj T* ET
-BT /F1 6.8 Tf 8.16 TL ET
-BT 1 0 0 1 388.5754 297 Tm (\(All 12, n=9\)) Tj T* ET
+BT /F1 6.5 Tf 7.8 TL ET
+BT 1 0 0 1 330.2084 302 Tm (\(All-Aff, n=10\)) Tj T* ET
 .121569 .380392 .552941 rg
-n 348.5 315 25.5 99.86246 re f*
+n 299.5667 320 22 93.40128 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 349.1848 417.3625 Tm (1,423.33) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 299.2799 415.9013 Tm (1,407.00) Tj T* ET
 .054902 .486275 .482353 rg
-n 379 315 25.5 107.4654 re f*
+n 325.9667 320 22 103.2004 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 379.6848 424.9654 Tm (1,455.56) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 325.6799 425.7004 Tm (1,449.70) Tj T* ET
 .85098 .466667 .023529 rg
-n 409.5 315 25.5 153.2012 re f*
+n 352.3667 320 22 142.0755 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 410.1848 470.7012 Tm (1,649.44) Tj T* ET
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 352.0799 464.5755 Tm (1,619.10) Tj T* ET
 .290196 .419608 .509804 rg
-n 440 315 25.5 68.41026 re f*
+n 378.7667 320 22 69.78705 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 440.6848 385.9103 Tm (1,290.00) Tj T* ET
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 378.4799 392.2871 Tm (1,304.10) Tj T* ET
 .972549 .980392 .988235 rg
-n 475.2 315 136.4 184 re f*
+n 407 320 113.6667 179 re f*
 .117647 .160784 .231373 rg
-BT /F2 7.3 Tf 8.76 TL ET
-BT 1 0 0 1 526.1611 305 Tm (Late 4-Wk) Tj T* ET
-BT /F1 6.8 Tf 8.16 TL ET
-BT 1 0 0 1 518.4542 297 Tm (\(Aug 31-Sep 21\)) Tj T* ET
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 442.6338 310 Tm (Shared 9-Wk) Tj T* ET
+.117647 .160784 .231373 rg
+BT /F1 6.5 Tf 7.8 TL ET
+BT 1 0 0 1 446.2216 302 Tm (\(All 12, n=9\)) Tj T* ET
 .121569 .380392 .552941 rg
-n 484.9 315 25.5 87.28205 re f*
+n 413.2333 320 22 97.14881 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 485.5848 404.7821 Tm (1,370.00) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 412.9465 419.6488 Tm (1,423.33) Tj T* ET
 .054902 .486275 .482353 rg
-n 515.4 315 25.5 111.5016 re f*
+n 439.6333 320 22 104.5452 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 516.0848 429.0016 Tm (1,472.67) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 439.3465 427.0452 Tm (1,455.56) Tj T* ET
 .85098 .466667 .023529 rg
-n 545.9 315 25.5 99.07692 re f*
+n 466.0333 320 22 149.0382 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 546.5848 416.5769 Tm (1,420.00) Tj T* ET
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 465.7465 471.5382 Tm (1,649.44) Tj T* ET
 .290196 .419608 .509804 rg
-n 576.4 315 25.5 66.34615 re f*
+n 492.4333 320 22 66.55128 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 577.0848 383.8462 Tm (1,281.25) Tj T* ET
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 492.1465 389.0513 Tm (1,290.00) Tj T* ET
 .117647 .160784 .231373 rg
-BT /F2 7.3 Tf 8.76 TL ET
-BT 1 0 0 1 653.4324 305 Tm (Spike-Trimmed) Tj T* ET
-BT /F1 6.8 Tf 8.16 TL ET
-BT 1 0 0 1 646.0652 297 Tm (\(L06_B n=13 vs Base\)) Tj T* ET
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 560.9695 310 Tm (Late 4-Wk) Tj T* ET
+.117647 .160784 .231373 rg
+BT /F1 6.5 Tf 7.8 TL ET
+BT 1 0 0 1 553.6548 302 Tm (\(Aug 31-Sep 21\)) Tj T* ET
 .121569 .380392 .552941 rg
-n 621.3 315 25.5 120.3077 re f*
+n 526.9 320 22 84.91026 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 621.9848 437.8077 Tm (1,510.00) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 526.6132 407.4103 Tm (1,370.00) Tj T* ET
 .054902 .486275 .482353 rg
-n 651.8 315 25.5 94.67979 re f*
+n 553.3 320 22 108.4717 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 652.4848 412.1798 Tm (1,401.36) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 553.0132 430.9717 Tm (1,472.67) Tj T* ET
+.85098 .466667 .023529 rg
+n 579.7 320 22 96.38462 re f*
+.117647 .160784 .231373 rg
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 579.4132 418.8846 Tm (1,420.00) Tj T* ET
+.290196 .419608 .509804 rg
+n 606.1 320 22 64.54327 re f*
+.117647 .160784 .231373 rg
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 605.8132 387.0433 Tm (1,281.25) Tj T* ET
+.972549 .980392 .988235 rg
+n 634.3333 320 113.6667 179 re f*
+.117647 .160784 .231373 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 665.8827 310 Tm (Spike-Trimmed) Tj T* ET
+.117647 .160784 .231373 rg
+BT /F1 6.5 Tf 7.8 TL ET
+BT 1 0 0 1 658.9202 302 Tm (\(L06_B n=13 vs Base\)) Tj T* ET
+.121569 .380392 .552941 rg
+n 640.5667 320 22 117.0385 re f*
+.117647 .160784 .231373 rg
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 640.2799 439.5385 Tm (1,510.00) Tj T* ET
+.054902 .486275 .482353 rg
+n 666.9667 320 22 92.10697 re f*
+.117647 .160784 .231373 rg
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 666.6799 414.607 Tm (1,401.36) Tj T* ET
 .996078 .952941 .780392 rg
 .85098 .466667 .023529 RG
 1 w
 [2 1.5] 0 d
-n 682.3 315 25.5 66.66933 re B*
+n 693.3667 320 22 64.85767 re B*
 [] 0 d
 .117647 .160784 .231373 rg
-BT /F2 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 682.9848 384.1693 Tm (1,282.62) Tj T* ET
+BT /F2 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 693.0799 387.3577 Tm (1,282.62) Tj T* ET
 .290196 .419608 .509804 rg
-n 712.8 315 25.5 76.83887 re f*
+n 719.7667 320 22 74.75086 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.2 Tf 7.44 TL ET
-BT 1 0 0 1 713.4848 394.3389 Tm (1,325.73) Tj T* ET
+BT /F1 5.8 Tf 6.96 TL ET
+BT 1 0 0 1 719.4799 397.2509 Tm (1,325.73) Tj T* ET
 .105882 .211765 .364706 rg
-n 30 263 732 16 re f*
+n 30 269.4 732 15.6 re f*
 1 1 1 rg
-BT /F2 6.8 Tf 8.16 TL ET
-BT 1 0 0 1 44.0452 268.5 Tm (Option) Tj T* ET
-BT 1 0 0 1 98.3904 268.5 Tm (Location \(Win\)) Tj T* ET
-BT 1 0 0 1 173.3774 268.5 Tm (4-Wk Cost) Tj T* ET
-BT 1 0 0 1 226.3644 268.5 Tm (Obs n) Tj T* ET
-BT 1 0 0 1 269.3192 268.5 Tm (Full Mean) Tj T* ET
-BT 1 0 0 1 329.2096 268.5 Tm (Full Med) Tj T* ET
-BT 1 0 0 1 382.3514 268.5 Tm (10-Wk Mean) Tj T* ET
-BT 1 0 0 1 444.2418 268.5 Tm (10-Wk Med) Tj T* ET
-BT 1 0 0 1 503.2418 268.5 Tm (9-Wk Mean) Tj T* ET
-BT 1 0 0 1 562.9418 268.5 Tm (Late 4-Wk) Tj T* ET
-BT 1 0 0 1 657.6028 268.5 Tm (Sensitivity Notes) Tj T* ET
+BT /F2 6.5 Tf 7.8 TL ET
+BT 1 0 0 1 42.5285 274.7 Tm (Option) Tj T* ET
+BT 1 0 0 1 93.432 274.7 Tm (Location \(Win\)) Tj T* ET
+BT 1 0 0 1 164.1107 274.7 Tm (4-Wk Cost) Tj T* ET
+BT 1 0 0 1 211.7895 274.7 Tm (Obs n) Tj T* ET
+BT 1 0 0 1 249.011 274.7 Tm (Full Mean) Tj T* ET
+BT 1 0 0 1 302.818 274.7 Tm (Full Med) Tj T* ET
+BT 1 0 0 1 353.3827 274.7 Tm (12-Wk Pair) Tj T* ET
+BT 1 0 0 1 406.2183 274.7 Tm (10-Wk Mean) Tj T* ET
+BT 1 0 0 1 462.0253 274.7 Tm (10-Wk Med) Tj T* ET
+BT 1 0 0 1 516.0253 274.7 Tm (9-Wk Mean) Tj T* ET
+BT 1 0 0 1 572.6503 274.7 Tm (Late 4-Wk) Tj T* ET
+BT 1 0 0 1 643.851 274.7 Tm (Sensitivity & Snapshot Notes) Tj T* ET
 .858824 .917647 .996078 rg
-n 30 247 732 16 re f*
+n 30 253.8 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.24675 252.5 Tm (L01_A) Tj T* ET
-BT 1 0 0 1 84 252.5 Tm (Cedar Walk \(A\)) Tj T* ET
-BT 1 0 0 1 187.509 252.5 Tm ($18,000) Tj T* ET
-BT 1 0 0 1 232.386 252.5 Tm (14) Tj T* ET
-BT 1 0 0 1 283.702 252.5 Tm (1,510.00) Tj T* ET
-BT 1 0 0 1 341.702 252.5 Tm (1,535.00) Tj T* ET
-BT 1 0 0 1 401.702 252.5 Tm (1,407.00) Tj T* ET
-BT 1 0 0 1 461.702 252.5 Tm (1,390.00) Tj T* ET
-BT 1 0 0 1 519.702 252.5 Tm (1,423.33) Tj T* ET
-BT 1 0 0 1 577.702 252.5 Tm (1,370.00) Tj T* ET
-BT 1 0 0 1 612 252.5 Tm (Missing 06-29, 08-24; -103.00 in 10-wk) Tj T* ET
+BT /F2 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.47183 259.1 Tm (L01_A) Tj T* ET
+BT 1 0 0 1 79.5 259.1 Tm (Cedar Walk \(A\)) Tj T* ET
+BT 1 0 0 1 177.0511 259.1 Tm ($18,000) Tj T* ET
+BT 1 0 0 1 217.4694 259.1 Tm (14) Tj T* ET
+BT 1 0 0 1 261.2858 259.1 Tm (1,510.00) Tj T* ET
+BT 1 0 0 1 313.2858 259.1 Tm (1,535.00) Tj T* ET
+BT 1 0 0 1 369.2858 259.1 Tm (1,482.08) Tj T* ET
+BT 1 0 0 1 423.2858 259.1 Tm (1,407.00) Tj T* ET
+BT 1 0 0 1 477.2858 259.1 Tm (1,390.00) Tj T* ET
+BT 1 0 0 1 531.2858 259.1 Tm (1,423.33) Tj T* ET
+BT 1 0 0 1 587.2858 259.1 Tm (1,370.00) Tj T* ET
+BT 1 0 0 1 619.5 259.1 Tm (Miss 06-29, 08-24 \(L01_B: 1,068 & 2,237\)) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 247 m 762 247 l S
+n 30 253.8 m 762 253.8 l S
 .996078 .952941 .780392 rg
-n 30 231 732 16 re f*
+n 30 238.2 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.24675 236.5 Tm (L06_B) Tj T* ET
-BT 1 0 0 1 84 236.5 Tm (Aspen Court \(B\)) Tj T* ET
-BT 1 0 0 1 187.509 236.5 Tm ($16,000) Tj T* ET
-BT 1 0 0 1 232.386 236.5 Tm (15) Tj T* ET
-BT 1 0 0 1 283.702 236.5 Tm (1,429.27) Tj T* ET
-BT 1 0 0 1 341.702 236.5 Tm (1,327.00) Tj T* ET
-BT 1 0 0 1 401.702 236.5 Tm (1,619.10) Tj T* ET
-BT 1 0 0 1 461.702 236.5 Tm (1,576.00) Tj T* ET
-BT 1 0 0 1 519.702 236.5 Tm (1,649.44) Tj T* ET
-BT 1 0 0 1 577.702 236.5 Tm (1,420.00) Tj T* ET
-BT 1 0 0 1 612 236.5 Tm (Spike-trimmed \(n=13\): Mean 1,282.62) Tj T* ET
+BT /F2 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.47183 243.5 Tm (L06_B) Tj T* ET
+BT 1 0 0 1 79.5 243.5 Tm (Aspen Court \(B\)) Tj T* ET
+BT 1 0 0 1 177.0511 243.5 Tm ($16,000) Tj T* ET
+BT 1 0 0 1 217.4694 243.5 Tm (15) Tj T* ET
+BT 1 0 0 1 261.2858 243.5 Tm (1,429.27) Tj T* ET
+BT 1 0 0 1 313.2858 243.5 Tm (1,327.00) Tj T* ET
+BT 1 0 0 1 389.7709 243.5 Tm (--) Tj T* ET
+BT 1 0 0 1 423.2858 243.5 Tm (1,619.10) Tj T* ET
+BT 1 0 0 1 477.2858 243.5 Tm (1,576.00) Tj T* ET
+BT 1 0 0 1 531.2858 243.5 Tm (1,649.44) Tj T* ET
+BT 1 0 0 1 587.2858 243.5 Tm (1,420.00) Tj T* ET
+BT 1 0 0 1 619.5 243.5 Tm (Spike-trimmed \(n=13\): Mean 1,282.62) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 231 m 762 231 l S
+n 30 238.2 m 762 238.2 l S
 .8 .984314 .945098 rg
-n 30 215 732 16 re f*
+n 30 222.6 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F2 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.24675 220.5 Tm (L04_A) Tj T* ET
-BT 1 0 0 1 84 220.5 Tm (Birch Arcade \(A\)) Tj T* ET
-BT 1 0 0 1 187.509 220.5 Tm ($17,500) Tj T* ET
-BT 1 0 0 1 232.386 220.5 Tm (14) Tj T* ET
-BT 1 0 0 1 283.702 220.5 Tm (1,401.36) Tj T* ET
-BT 1 0 0 1 341.702 220.5 Tm (1,424.50) Tj T* ET
-BT 1 0 0 1 401.702 220.5 Tm (1,449.70) Tj T* ET
-BT 1 0 0 1 461.702 220.5 Tm (1,458.50) Tj T* ET
-BT 1 0 0 1 519.702 220.5 Tm (1,455.56) Tj T* ET
-BT 1 0 0 1 560.1845 220.5 Tm (1,472.67 \(n=3\)) Tj T* ET
-BT 1 0 0 1 612 220.5 Tm (Overtakes L01_A in 10-wk, 9-wk & Late \(n=3\)) Tj T* ET
+BT /F2 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.47183 227.9 Tm (L04_A) Tj T* ET
+BT 1 0 0 1 79.5 227.9 Tm (Birch Arcade \(A\)) Tj T* ET
+BT 1 0 0 1 177.0511 227.9 Tm ($17,500) Tj T* ET
+BT 1 0 0 1 217.4694 227.9 Tm (14) Tj T* ET
+BT 1 0 0 1 261.2858 227.9 Tm (1,401.36) Tj T* ET
+BT 1 0 0 1 313.2858 227.9 Tm (1,424.50) Tj T* ET
+BT 1 0 0 1 369.2858 227.9 Tm (1,388.25) Tj T* ET
+BT 1 0 0 1 423.2858 227.9 Tm (1,449.70) Tj T* ET
+BT 1 0 0 1 477.2858 227.9 Tm (1,458.50) Tj T* ET
+BT 1 0 0 1 531.2858 227.9 Tm (1,455.56) Tj T* ET
+BT 1 0 0 1 570.1726 227.9 Tm (1,472.67 \(n=3\)) Tj T* ET
+BT 1 0 0 1 619.5 227.9 Tm (Leads 10-wk/9-wk/Late; L04_B=1,144 on 09-07) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 215 m 762 215 l S
+n 30 222.6 m 762 222.6 l S
 .972549 .980392 .988235 rg
-n 30 199 732 16 re f*
+n 30 207 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.60425 204.5 Tm (L02_B) Tj T* ET
-BT 1 0 0 1 84 204.5 Tm (Maple Court \(B\)) Tj T* ET
-BT 1 0 0 1 187.509 204.5 Tm ($16,500) Tj T* ET
-BT 1 0 0 1 232.386 204.5 Tm (15) Tj T* ET
-BT 1 0 0 1 283.702 204.5 Tm (1,325.73) Tj T* ET
-BT 1 0 0 1 341.702 204.5 Tm (1,316.00) Tj T* ET
-BT 1 0 0 1 401.702 204.5 Tm (1,304.10) Tj T* ET
-BT 1 0 0 1 461.702 204.5 Tm (1,308.00) Tj T* ET
-BT 1 0 0 1 519.702 204.5 Tm (1,290.00) Tj T* ET
-BT 1 0 0 1 577.702 204.5 Tm (1,281.25) Tj T* ET
-BT 1 0 0 1 612 204.5 Tm (Tightest top stability \(CV 9.62%\)) Tj T* ET
+BT /F1 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.82108 212.3 Tm (L02_B) Tj T* ET
+BT 1 0 0 1 79.5 212.3 Tm (Maple Court \(B\)) Tj T* ET
+BT 1 0 0 1 177.0511 212.3 Tm ($16,500) Tj T* ET
+BT 1 0 0 1 217.4694 212.3 Tm (15) Tj T* ET
+BT 1 0 0 1 261.2858 212.3 Tm (1,325.73) Tj T* ET
+BT 1 0 0 1 313.2858 212.3 Tm (1,316.00) Tj T* ET
+BT 1 0 0 1 389.7709 212.3 Tm (--) Tj T* ET
+BT 1 0 0 1 423.2858 212.3 Tm (1,304.10) Tj T* ET
+BT 1 0 0 1 477.2858 212.3 Tm (1,308.00) Tj T* ET
+BT 1 0 0 1 531.2858 212.3 Tm (1,290.00) Tj T* ET
+BT 1 0 0 1 587.2858 212.3 Tm (1,281.25) Tj T* ET
+BT 1 0 0 1 619.5 212.3 Tm (Tightest top stability \(CV 9.62%\)) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 199 m 762 199 l S
+n 30 207 m 762 207 l S
 1 1 1 rg
-n 30 183 732 16 re f*
+n 30 191.4 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.60425 188.5 Tm (L02_A) Tj T* ET
-BT 1 0 0 1 84 188.5 Tm (Maple Court \(A\)) Tj T* ET
-BT 1 0 0 1 187.509 188.5 Tm ($15,000) Tj T* ET
-BT 1 0 0 1 232.386 188.5 Tm (16) Tj T* ET
-BT 1 0 0 1 283.702 188.5 Tm (1,250.56) Tj T* ET
-BT 1 0 0 1 341.702 188.5 Tm (1,249.00) Tj T* ET
-BT 1 0 0 1 401.702 188.5 Tm (1,239.40) Tj T* ET
-BT 1 0 0 1 461.702 188.5 Tm (1,240.00) Tj T* ET
-BT 1 0 0 1 519.702 188.5 Tm (1,229.33) Tj T* ET
-BT 1 0 0 1 577.702 188.5 Tm (1,228.75) Tj T* ET
-BT 1 0 0 1 612 188.5 Tm (Lowest overall CV \(7.41%\); 0 missing) Tj T* ET
+BT /F1 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.82108 196.7 Tm (L02_A) Tj T* ET
+BT 1 0 0 1 79.5 196.7 Tm (Maple Court \(A\)) Tj T* ET
+BT 1 0 0 1 177.0511 196.7 Tm ($15,000) Tj T* ET
+BT 1 0 0 1 217.4694 196.7 Tm (16) Tj T* ET
+BT 1 0 0 1 261.2858 196.7 Tm (1,250.56) Tj T* ET
+BT 1 0 0 1 313.2858 196.7 Tm (1,249.00) Tj T* ET
+BT 1 0 0 1 389.7709 196.7 Tm (--) Tj T* ET
+BT 1 0 0 1 423.2858 196.7 Tm (1,239.40) Tj T* ET
+BT 1 0 0 1 477.2858 196.7 Tm (1,240.00) Tj T* ET
+BT 1 0 0 1 531.2858 196.7 Tm (1,229.33) Tj T* ET
+BT 1 0 0 1 587.2858 196.7 Tm (1,228.75) Tj T* ET
+BT 1 0 0 1 619.5 196.7 Tm (Lowest overall CV \(7.41%\); 0 missing) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 183 m 762 183 l S
+n 30 191.4 m 762 191.4 l S
 .972549 .980392 .988235 rg
-n 30 167 732 16 re f*
+n 30 175.8 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.60425 172.5 Tm (L06_A) Tj T* ET
-BT 1 0 0 1 84 172.5 Tm (Aspen Court \(A\)) Tj T* ET
-BT 1 0 0 1 187.509 172.5 Tm ($14,500) Tj T* ET
-BT 1 0 0 1 232.386 172.5 Tm (16) Tj T* ET
-BT 1 0 0 1 283.702 172.5 Tm (1,169.94) Tj T* ET
-BT 1 0 0 1 341.702 172.5 Tm (1,170.00) Tj T* ET
-BT 1 0 0 1 401.702 172.5 Tm (1,240.60) Tj T* ET
-BT 1 0 0 1 461.702 172.5 Tm (1,300.00) Tj T* ET
-BT 1 0 0 1 519.702 172.5 Tm (1,247.00) Tj T* ET
-BT 1 0 0 1 577.702 172.5 Tm (1,222.50) Tj T* ET
-BT 1 0 0 1 612 172.5 Tm (0 missing; +70.66 in 10-wk subset) Tj T* ET
+BT /F1 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.82108 181.1 Tm (L06_A) Tj T* ET
+BT 1 0 0 1 79.5 181.1 Tm (Aspen Court \(A\)) Tj T* ET
+BT 1 0 0 1 177.0511 181.1 Tm ($14,500) Tj T* ET
+BT 1 0 0 1 217.4694 181.1 Tm (16) Tj T* ET
+BT 1 0 0 1 261.2858 181.1 Tm (1,169.94) Tj T* ET
+BT 1 0 0 1 313.2858 181.1 Tm (1,170.00) Tj T* ET
+BT 1 0 0 1 389.7709 181.1 Tm (--) Tj T* ET
+BT 1 0 0 1 423.2858 181.1 Tm (1,240.60) Tj T* ET
+BT 1 0 0 1 477.2858 181.1 Tm (1,300.00) Tj T* ET
+BT 1 0 0 1 531.2858 181.1 Tm (1,247.00) Tj T* ET
+BT 1 0 0 1 587.2858 181.1 Tm (1,222.50) Tj T* ET
+BT 1 0 0 1 619.5 181.1 Tm (0 missing; +70.66 in 10-wk subset) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 167 m 762 167 l S
+n 30 175.8 m 762 175.8 l S
 1 1 1 rg
-n 30 151 732 16 re f*
+n 30 160.2 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.60425 156.5 Tm (L03_B) Tj T* ET
-BT 1 0 0 1 84 156.5 Tm (Willow Square \(B\)) Tj T* ET
-BT 1 0 0 1 187.509 156.5 Tm ($13,500) Tj T* ET
-BT 1 0 0 1 232.386 156.5 Tm (16) Tj T* ET
-BT 1 0 0 1 283.702 156.5 Tm (1,157.44) Tj T* ET
-BT 1 0 0 1 341.702 156.5 Tm (1,164.00) Tj T* ET
-BT 1 0 0 1 401.702 156.5 Tm (1,172.10) Tj T* ET
-BT 1 0 0 1 461.702 156.5 Tm (1,204.00) Tj T* ET
-BT 1 0 0 1 519.702 156.5 Tm (1,148.67) Tj T* ET
-BT 1 0 0 1 577.702 156.5 Tm (1,092.50) Tj T* ET
-BT 1 0 0 1 612 156.5 Tm (0 missing; fades late \(1,092.50\)) Tj T* ET
+BT /F1 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.82108 165.5 Tm (L03_B) Tj T* ET
+BT 1 0 0 1 79.5 165.5 Tm (Willow Square \(B\)) Tj T* ET
+BT 1 0 0 1 177.0511 165.5 Tm ($13,500) Tj T* ET
+BT 1 0 0 1 217.4694 165.5 Tm (16) Tj T* ET
+BT 1 0 0 1 261.2858 165.5 Tm (1,157.44) Tj T* ET
+BT 1 0 0 1 313.2858 165.5 Tm (1,164.00) Tj T* ET
+BT 1 0 0 1 389.7709 165.5 Tm (--) Tj T* ET
+BT 1 0 0 1 423.2858 165.5 Tm (1,172.10) Tj T* ET
+BT 1 0 0 1 477.2858 165.5 Tm (1,204.00) Tj T* ET
+BT 1 0 0 1 531.2858 165.5 Tm (1,148.67) Tj T* ET
+BT 1 0 0 1 587.2858 165.5 Tm (1,092.50) Tj T* ET
+BT 1 0 0 1 619.5 165.5 Tm (0 missing; fades late \(1,092.50\)) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 151 m 762 151 l S
+n 30 160.2 m 762 160.2 l S
 .972549 .980392 .988235 rg
-n 30 135 732 16 re f*
+n 30 144.6 732 15.6 re f*
 .117647 .160784 .231373 rg
-BT /F1 6.5 Tf 7.8 TL ET
-BT 1 0 0 1 45.60425 140.5 Tm (L03_A) Tj T* ET
-BT 1 0 0 1 84 140.5 Tm (Willow Square \(A\)) Tj T* ET
-BT 1 0 0 1 187.509 140.5 Tm ($12,000) Tj T* ET
-BT 1 0 0 1 232.386 140.5 Tm (15) Tj T* ET
-BT 1 0 0 1 283.702 140.5 Tm (1,080.73) Tj T* ET
-BT 1 0 0 1 341.702 140.5 Tm (1,102.00) Tj T* ET
-BT 1 0 0 1 401.702 140.5 Tm (1,089.20) Tj T* ET
-BT 1 0 0 1 461.702 140.5 Tm (1,123.00) Tj T* ET
-BT 1 0 0 1 519.702 140.5 Tm (1,070.11) Tj T* ET
-BT 1 0 0 1 577.702 140.5 Tm (1,032.25) Tj T* ET
-BT 1 0 0 1 612 140.5 Tm (Lowest cost \($12,000\); fades late) Tj T* ET
+BT /F1 6.35 Tf 7.62 TL ET
+BT 1 0 0 1 43.82108 149.9 Tm (L03_A) Tj T* ET
+BT 1 0 0 1 79.5 149.9 Tm (Willow Square \(A\)) Tj T* ET
+BT 1 0 0 1 177.0511 149.9 Tm ($12,000) Tj T* ET
+BT 1 0 0 1 217.4694 149.9 Tm (15) Tj T* ET
+BT 1 0 0 1 261.2858 149.9 Tm (1,080.73) Tj T* ET
+BT 1 0 0 1 313.2858 149.9 Tm (1,102.00) Tj T* ET
+BT 1 0 0 1 389.7709 149.9 Tm (--) Tj T* ET
+BT 1 0 0 1 423.2858 149.9 Tm (1,089.20) Tj T* ET
+BT 1 0 0 1 477.2858 149.9 Tm (1,123.00) Tj T* ET
+BT 1 0 0 1 531.2858 149.9 Tm (1,070.11) Tj T* ET
+BT 1 0 0 1 587.2858 149.9 Tm (1,032.25) Tj T* ET
+BT 1 0 0 1 619.5 149.9 Tm (Lowest cost \($12,000\); fades late) Tj T* ET
 .886275 .909804 .941176 RG
-n 30 135 m 762 135 l S
+n 30 144.6 m 762 144.6 l S
 .933333 .956863 .980392 rg
 .121569 .380392 .552941 RG
 n
-34 58.2 m
-758 58.2 l
-760.2112 58.2 762 59.9888 762 62.2 c
-762 123 l
-762 125.2112 760.2112 127 758 127 c
-34 127 l
-31.7888 127 30 125.2112 30 123 c
-30 62.2 l
-30 59.9888 31.7888 58.2 34 58.2 c
+34 70.9 m
+758 70.9 l
+760.2112 70.9 762 72.6888 762 74.9 c
+762 133.6 l
+762 135.8112 760.2112 137.6 758 137.6 c
+34 137.6 l
+31.7888 137.6 30 135.8112 30 133.6 c
+30 74.9 l
+30 72.6888 31.7888 70.9 34 70.9 c
 h
 B*
 q
-1 0 0 1 38 63.2 cm
+1 0 0 1 38 75.9 cm
 q
-BT 1 0 0 1 0 52.4 Tm 8.4 TL /F2 6.4 Tf .117647 .160784 .231373 rg (Analytical Takeaway & Subset Exclusion Definitions \(Mirrored in .twbx Sheets 04-04f\):) Tj /F1 6.4 Tf  T* (\177 ) Tj /F2 6.4 Tf (Shared 10-Wk \(Sheet 04\) & 9-Wk \(Sheet 04d\):) Tj /F1 6.4 Tf ( 10-Wk excludes 6 missing-overlap dates \(06-22, 06-29, 07-20, 08-10, 08-24, 09-07\); 9-Wk also excludes 07-27. L06_B jumps to 1,619.10 in 10-Wk only because those dates drop 5 of L06_B's 7 slowest) Tj T* (weeks \(840-1,274; keeping 1,024 & 1,170\) while retaining both spikes; 8 non-spike wks \(04c\) put L04_A at 1,497.13 vs. L06_B 1,428.25 and L01_A 1,368.75.) Tj  T* (\177 ) Tj /F2 6.4 Tf (Listwise vs. Pairwise \(Sheet 04b\) & Complete 4-Wk Blocks:) Tj /F1 6.4 Tf ( Across all 12 shared L01_A/L04_A weeks, L01_A leads 1,482.08 vs. 1,388.25 \(Med 1,512.50 vs. 1,407.00; 6-6 weekly wins, median diff -1.50, SE = 132.17\) and leads all 4/4 simultaneous) Tj T* (complete 4-wk blocks \(n=4 blocks: L01_A 1,370.00-1,657.50 vs. L04_A 1,285.75-1,420.00\).) Tj  T* (\177 ) Tj /F2 6.4 Tf (Late-Season \(Sheet 04e\) & Outlier Trimming \(Sheet 04f\):) Tj /F1 6.4 Tf ( On 2 matched Sep weeks \(09-14..09-21\), L01_A leads 1,507.50 \(all 3 Sep wks 1,520.00\) vs. L04_A 1,459.00 \(n=2; on shared Late n=3, L01_A = 1,311.67 vs. L04_A = 1,472.67 n=3, noting) Tj T* (L04_B hit 1,144 on 09-07\). Trimming L06_B spikes \(2,422 & 2,343\) yields n=13 Mean = 1,282.62, Med = 1,274.00, SD = 288.83.) Tj T* ET
+BT 1 0 0 1 0 50.45 Tm 8.1 TL /F2 6.25 Tf .117647 .160784 .231373 rg (Sensitivity Synthesis, Labeled Exclusions & Snapshot Missingness Diagnostics \(Mirrored in .twbx Sheets 04-04f\):) Tj /F1 6.25 Tf  T* (\177 ) Tj /F2 6.25 Tf (Primary 12-Wk Pairwise \(Sheet 04b; excl 06-22, 06-29, 08-24, 09-07\) vs. 10-Wk/9-Wk \(Sheets 04, 04d\):) Tj /F1 6.25 Tf ( 12-Wk Pairwise is primary for L01_A vs. L04_A \(1,482.08 vs. 1,388.25; Med 1,512.50 vs. 1,407.00; 6-6 wins, median diff -1.50, SE = 132.17; 4/4) Tj T* (simultaneous complete 4-wk blocks: 1,370.00-1,657.50 vs. 1,285.75-1,420.00\). 10-Wk \(also excl 07-20, 08-10 at L02_B/L03_A; 9-Wk also excl 07-27\) puts L04_A ahead \(1,449.70 vs. 1,407.00\) while L06_B jumps to 1,619.10 only by dropping 5 of L06_B's 7) Tj T* (slowest weeks \(840-1,274; keeping 1,024 & 1,170\); 8 non-spike wks \(04c\) put L04_A at 1,497.13 vs. L06_B 1,428.25 & L01_A 1,368.75.) Tj  T* (\177 ) Tj /F2 6.25 Tf (Late-Season \(04e\), Spike Trimming \(04f\) & Snapshot Cross-Window Evidence:) Tj /F1 6.25 Tf ( On 2 matched Sep wks \(09-14, 09-21\), L01_A leads 1,507.50 \(all 3 Sep wks 1,520.00\) vs. L04_A 1,459.00 \(shared Late n=3: 1,311.67 vs. 1,472.67 n=3\). Trimming L06_B) Tj T* (spikes \(2,422 & 2,343\) yields n=13 Mean = 1,282.62, Med = 1,274.00, SD = 288.83. Snapshot afternoon counts \(L01 r=0.9923; L04 r=0.9902\) show L01_B hit 1,068 \(#15/16\) on 06-29 and 2,237 \(#1/16\) on 08-24, while L04_B hit 1,144 \(#15/16\) on) Tj T* (09-07\227confirming neither site closed all week and L01_A missed one slow and one peak week.) Tj T* ET
 Q
 Q
  
@@ -3562,13 +3594,13 @@ xref
 0000001170 00000 n 
 0000001489 00000 n 
 0000001567 00000 n 
-0000052200 00000 n 
-0000069864 00000 n 
-0000097015 00000 n 
+0000052264 00000 n 
+0000069904 00000 n 
+0000097055 00000 n 
 trailer
 <<
 /ID 
-[<a2d85e0002dde082b6685ba3d60658e2><a2d85e0002dde082b6685ba3d60658e2>]
+[<d4ed7846e31ebd9b5d89c3bd67faaeb5><d4ed7846e31ebd9b5d89c3bd67faaeb5>]
 % ReportLab generated PDF document -- digest (opensource)
 
 /Info 9 0 R
@@ -3576,5 +3608,5 @@ trailer
 /Size 15
 >>
 startxref
-112621
+114089
 %%EOF

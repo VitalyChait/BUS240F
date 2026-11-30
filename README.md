@@ -13,9 +13,9 @@ Advise a fictional retailer on authorizing **one affordable location and operati
   - Hard 4-week budget cap: `<= $18,000`
   - Pilot window: **Oct 12 – Nov 8, 2026** (`4` weeks, `80` total hours)
   - Historical data: **Jun 8 – Sep 27, 2026** (`16` weeks; `192` rows = `184 Complete` + `8 Missing`)
-- **Primary Recommendation:**
-  - Authorize **`L01_A`** (Cedar Walk, Window A, `$18,000`)
-  - Ranks `#1` among all `8` affordable options in Mean (`1,510.00` passages/wk) and Median (`1,535.00`, `n = 14`)
+- **Conditional Recommendation:**
+  - Authorize **`L01_A`** (Cedar Walk, Window A, `$18,000`)—conditioned on prioritizing 4-week exposure upside over weekly smoothness (`CV = 20.04%` vs. `14.59%`, `+$500`) and passing pre-trial checks; otherwise switch to **`L04_A`** (`$17,500`)
+  - Ranks `#1` among all `8` affordable options on both primary comparisons: Full-Period (`1,510.00` Mean / `1,535.00` Median, `n = 14`) and `12-Wk` Pairwise (`1,482.08` vs. `1,388.25`, `6–6` weekly split)
 - **Key Alternatives & Budget Counterfactual:**
   - **`L04_A`** (`$17,500`, `CV = 14.59%`): Steadiest affordable backup; leads shared `10-Wk` and `8-Wk non-spike` subsets
   - **`L06_B`** (`$16,000`, `CV = 32.93%`): Spike-driven runner-up; drops to `1,282.62` mean after trimming 2 outlier weeks
@@ -28,13 +28,13 @@ Advise a fictional retailer on authorizing **one affordable location and operati
 
 ## Deliverables
 
-### Final Three-File Submission Package
-- **`Vitaly_Chait_Final_Project_Workbook.twbx`** — Packaged Tableau workbook (`12` worksheets) covering model/completeness audits, cost & KPI tables, distribution/box plots, and sensitivity views.
-- **`Vitaly_Chait_Two_Page_Brief.pdf`** — Strictly `2`-page executive decision brief covering the recommendation, multi-level priority ranking, 12-option baseline table, stress tests, verification notes, AI disclosure, and decision triggers.
-- **`Vitaly_Chait_Static_View_Backup.pdf`** — Strictly `4`-page landscape standalone backup of all decisive views, readable without Tableau.
+### Final Three-File Submission Package (`Deliverables/Moodle/`)
+- **`Deliverables/Moodle/Vitaly_Chait_Final_Project_Workbook.twbx`** — Packaged Tableau workbook (`12` worksheets) covering model/completeness audits, cost & KPI tables, distribution/box plots, and sensitivity views.
+- **`Deliverables/Moodle/Vitaly_Chait_Two_Page_Brief.pdf`** — Strictly `2`-page executive decision brief covering the conditional recommendation, primary comparison hierarchy, 12-option baseline table, sensitivity synthesis, snapshot vs. unobserved limits, verification notes, AI disclosure, and decision triggers.
+- **`Deliverables/Moodle/Vitaly_Chait_Static_View_Backup.pdf`** — Strictly `4`-page landscape standalone backup of all decisive views, readable without Tableau.
 
 ### Milestone, Defense & Reference Files
-- **`Vitaly_Chait_Project_Checkpoint.pdf`** — `1`-page Milestone 1 checkpoint framing the decision, metric, preliminary view, and open questions.
+- **`Deliverables/Moodle/Vitaly_Chait_Project_Checkpoint.pdf`** — `1`-page Milestone 1 checkpoint framing the decision, metric, preliminary view, and open questions.
 - **`Deliverables/Presentation_and_Defense_Guide.md`** — 6-minute team presentation script, 12-question defense playbook, 1-minute final statement, and 48-hour individual critique memo template.
 - **`Deliverables/golden_metrics.json` & `Deliverables/verification_audit_summary.md`** — Single-source-of-truth metric oracle and verification audit trail.
 

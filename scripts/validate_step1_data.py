@@ -584,6 +584,54 @@ def run_validation() -> int:
             "pearson_r_a_b": round(r_ab, 4),
         }
 
+    # Cross-window same-site snapshot diagnostics for missing weeks (no imputation)
+    l01b_all = full_piv["L01_B"].dropna()
+    l04b_all = full_piv["L04_B"].dropna()
+    miss_per_wk = (wa_df[wa_df["observation_status"] == "Missing"].groupby("week_start").size())
+    multi_miss_weeks = sorted([str(k) for k, v in miss_per_wk.items() if v > 1])
+    pairwise_excl_dates = sorted(set(all_weeks_sorted) - set(pw_dates))
+
+    missing_cross_window = {
+        "multi_missing_weeks": multi_miss_weeks,
+        "L01_A": {
+            "counterpart_option": "L01_B",
+            "pearson_r_a_b": win_b_vs_a["L01"]["pearson_r_a_b"],
+            "missing_dates": {
+                "2026-06-29": {
+                    "tue_sat_span": "2026-06-30 to 2026-07-04",
+                    "counterpart_passages": int(full_piv.loc["2026-06-29", "L01_B"]),
+                    "counterpart_rank_desc": int((l01b_all >= full_piv.loc["2026-06-29", "L01_B"]).sum()),
+                    "counterpart_obs_total": int(len(l01b_all)),
+                },
+                "2026-08-24": {
+                    "tue_sat_span": "2026-08-25 to 2026-08-29",
+                    "counterpart_passages": int(full_piv.loc["2026-08-24", "L01_B"]),
+                    "counterpart_rank_desc": int((l01b_all >= full_piv.loc["2026-08-24", "L01_B"]).sum()),
+                    "counterpart_obs_total": int(len(l01b_all)),
+                    "co_missing_options": ["L06_B"],
+                },
+            },
+        },
+        "L04_A": {
+            "counterpart_option": "L04_B",
+            "pearson_r_a_b": win_b_vs_a["L04"]["pearson_r_a_b"],
+            "missing_dates": {
+                "2026-06-22": {
+                    "tue_sat_span": "2026-06-23 to 2026-06-27",
+                    "counterpart_passages": int(full_piv.loc["2026-06-22", "L04_B"]),
+                    "counterpart_rank_desc": int((l04b_all >= full_piv.loc["2026-06-22", "L04_B"]).sum()),
+                    "counterpart_obs_total": int(len(l04b_all)),
+                },
+                "2026-09-07": {
+                    "tue_sat_span": "2026-09-08 to 2026-09-12",
+                    "counterpart_passages": int(full_piv.loc["2026-09-07", "L04_B"]),
+                    "counterpart_rank_desc": int((l04b_all >= full_piv.loc["2026-09-07", "L04_B"]).sum()),
+                    "counterpart_obs_total": int(len(l04b_all)),
+                },
+            },
+        },
+    }
+
     ext_checks = [
         ("L04_A.shared_8wk_nonspike_mean", options_out["L04_A"]["shared_8wk_nonspike_mean"], 1497.13),
         ("L06_B.shared_8wk_nonspike_mean", options_out["L06_B"]["shared_8wk_nonspike_mean"], 1428.25),
@@ -599,6 +647,9 @@ def run_validation() -> int:
         ("L01_A.rolling_4wk_max_mean", options_out["L01_A"]["rolling_4wk_max_mean"], 1657.50),
         ("L04_A.rolling_4wk_min_mean", options_out["L04_A"]["rolling_4wk_min_mean"], 1285.75),
         ("L04_A.rolling_4wk_max_mean", options_out["L04_A"]["rolling_4wk_max_mean"], 1420.00),
+        ("L01_B.on_06_29", missing_cross_window["L01_A"]["missing_dates"]["2026-06-29"]["counterpart_passages"], 1068),
+        ("L01_B.on_08_24", missing_cross_window["L01_A"]["missing_dates"]["2026-08-24"]["counterpart_passages"], 2237),
+        ("L04_B.on_09_07", missing_cross_window["L04_A"]["missing_dates"]["2026-09-07"]["counterpart_passages"], 1144),
     ]
     for label, got, exp in ext_checks:
         if got != exp:
@@ -647,11 +698,13 @@ def run_validation() -> int:
                 "shared_9wk_excluded_dates": EXCLUDED_9WK_DATES,
                 "shared_8wk_nonspike_excluded_dates": EXCLUDED_8WK_NONSPIKE_DATES,
                 "pairwise_12wk_dates": pw_dates,
+                "pairwise_12wk_excluded_dates": pairwise_excl_dates,
                 "late_4wk_dates": LATE_4WK_DATES,
                 "sep_3wk_dates": SEP_3WK_DATES,
             },
             "pairwise_L01A_L04A": pairwise_12wk,
             "window_b_vs_a_by_location": win_b_vs_a,
+            "missing_cross_window_diagnostics": missing_cross_window,
         },
         "options": options_out,
     }
@@ -734,6 +787,9 @@ def run_validation() -> int:
             f"`L01_A` = `{options_out['L01_A']['rolling_4wk_min_mean']:,.2f}–{options_out['L01_A']['rolling_4wk_max_mean']:,.2f}` (`{options_out['L01_A']['rolling_4wk_complete_blocks']}/13` blocks) vs. "
             f"`L04_A` = `{options_out['L04_A']['rolling_4wk_min_mean']:,.2f}–{options_out['L04_A']['rolling_4wk_max_mean']:,.2f}` (`{options_out['L04_A']['rolling_4wk_complete_blocks']}/13` blocks); "
             f"`L01_A` led `{pairwise_12wk['L01_A_4wk_block_wins']}/{pairwise_12wk['simultaneous_4wk_blocks']}` simultaneous complete 4-week blocks.",
+            f"- **Snapshot Cross-Window Missingness Diagnostics (No Imputation):** "
+            f"`L01_A` correlates with same-site afternoon `L01_B` at `r = {win_b_vs_a['L01']['pearson_r_a_b']:.4f}`; on `L01_A`'s missing `2026-06-29` (`Jun 30 – Jul 4`), `L01_B` recorded `1,068` (`#15/16` slow week), "
+            f"and on `2026-08-24` (`Aug 25 – Aug 29`, sole multi-missing week alongside `L06_B`), `L01_B` recorded `2,237` (`#1/16` summer peak)—confirming Cedar Walk stayed open in the afternoons and `L01_A` missed one slow and one peak week.",
             "",
         ]
     )

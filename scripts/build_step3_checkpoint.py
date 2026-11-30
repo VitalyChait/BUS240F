@@ -19,7 +19,7 @@ from reportlab.platypus import Paragraph
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GOLDEN_PATH = REPO_ROOT / "Deliverables" / "golden_metrics.json"
-OUT_PDF = REPO_ROOT / "Vitaly_Chait_Project_Checkpoint.pdf"
+OUT_PDF = REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Project_Checkpoint.pdf"
 
 NAVY = colors.HexColor("#1B365D")
 BLUE = colors.HexColor("#1F618D")

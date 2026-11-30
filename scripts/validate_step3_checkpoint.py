@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PDF_PATH = REPO_ROOT / "Vitaly_Chait_Project_Checkpoint.pdf"
+PDF_PATH = REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Project_Checkpoint.pdf"
 GOLDEN_PATH = REPO_ROOT / "Deliverables" / "golden_metrics.json"
 
 

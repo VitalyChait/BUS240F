@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TWBX_PATH = REPO_ROOT / "Vitaly_Chait_Final_Project_Workbook.twbx"
+TWBX_PATH = REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Final_Project_Workbook.twbx"
 DATA_DIR = REPO_ROOT / "Data"
 
 DS_NAME = "federated.1uzq3s41802ykr10f4fc80617xzf"

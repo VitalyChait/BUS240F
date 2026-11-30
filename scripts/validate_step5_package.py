@@ -14,10 +14,10 @@ GOLDEN_PATH = REPO_ROOT / "Deliverables" / "golden_metrics.json"
 DEFENSE_GUIDE = REPO_ROOT / "Deliverables" / "Presentation_and_Defense_Guide.md"
 
 DELIVERABLES = {
-    "checkpoint_pdf": REPO_ROOT / "Vitaly_Chait_Project_Checkpoint.pdf",
-    "twbx": REPO_ROOT / "Vitaly_Chait_Final_Project_Workbook.twbx",
-    "brief_pdf": REPO_ROOT / "Vitaly_Chait_Two_Page_Brief.pdf",
-    "backup_pdf": REPO_ROOT / "Vitaly_Chait_Static_View_Backup.pdf",
+    "checkpoint_pdf": REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Project_Checkpoint.pdf",
+    "twbx": REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Final_Project_Workbook.twbx",
+    "brief_pdf": REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Two_Page_Brief.pdf",
+    "backup_pdf": REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Static_View_Backup.pdf",
     "defense_guide": DEFENSE_GUIDE,
 }
 
@@ -226,6 +226,19 @@ def validate_package() -> int:
     miss_extra = [m for m in extra_guide if m not in guide_text]
     if miss_extra:
         inconsistencies.append(f"Defense_Guide extra metrics missing {miss_extra}")
+
+    # Verify Stage 8 revision tokens across Final Brief, Static Backup & Defense Guide
+    stage8_tokens = ["1,068", "2,237", "0.9923", "06-22, 06-29, 08-24, 09-07"]
+    for label, txt in [
+        ("Two_Page_Brief_PDF", br_text),
+        ("Static_View_Backup_PDF", bk_text),
+        ("Presentation_and_Defense_Guide.md", guide_text),
+    ]:
+        miss_s8 = [t for t in stage8_tokens if t not in txt]
+        if miss_s8:
+            inconsistencies.append(f"{label} missing Stage 8 tokens {miss_s8}")
+        if "conditional" not in txt.lower():
+            inconsistencies.append(f"{label} missing explicit 'conditional' backup/switch framing")
 
     c52 = len(inconsistencies) == 0
     checks.append(

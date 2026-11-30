@@ -70,6 +70,12 @@
         "2026-09-14",
         "2026-09-21"
       ],
+      "pairwise_12wk_excluded_dates": [
+        "2026-06-22",
+        "2026-06-29",
+        "2026-08-24",
+        "2026-09-07"
+      ],
       "late_4wk_dates": [
         "2026-08-31",
         "2026-09-07",
@@ -172,6 +178,50 @@
         "mean_diff_b_minus_a": 259.33,
         "cost_diff_b_minus_a": 1500,
         "pearson_r_a_b": 0.8387
+      }
+    },
+    "missing_cross_window_diagnostics": {
+      "multi_missing_weeks": [
+        "2026-08-24"
+      ],
+      "L01_A": {
+        "counterpart_option": "L01_B",
+        "pearson_r_a_b": 0.9923,
+        "missing_dates": {
+          "2026-06-29": {
+            "tue_sat_span": "2026-06-30 to 2026-07-04",
+            "counterpart_passages": 1068,
+            "counterpart_rank_desc": 15,
+            "counterpart_obs_total": 16
+          },
+          "2026-08-24": {
+            "tue_sat_span": "2026-08-25 to 2026-08-29",
+            "counterpart_passages": 2237,
+            "counterpart_rank_desc": 1,
+            "counterpart_obs_total": 16,
+            "co_missing_options": [
+              "L06_B"
+            ]
+          }
+        }
+      },
+      "L04_A": {
+        "counterpart_option": "L04_B",
+        "pearson_r_a_b": 0.9902,
+        "missing_dates": {
+          "2026-06-22": {
+            "tue_sat_span": "2026-06-23 to 2026-06-27",
+            "counterpart_passages": 1538,
+            "counterpart_rank_desc": 8,
+            "counterpart_obs_total": 16
+          },
+          "2026-09-07": {
+            "tue_sat_span": "2026-09-08 to 2026-09-12",
+            "counterpart_passages": 1144,
+            "counterpart_rank_desc": 15,
+            "counterpart_obs_total": 16
+          }
+        }
       }
     }
   },

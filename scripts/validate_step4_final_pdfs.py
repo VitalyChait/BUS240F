@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BRIEF_PDF = REPO_ROOT / "Vitaly_Chait_Two_Page_Brief.pdf"
-BACKUP_PDF = REPO_ROOT / "Vitaly_Chait_Static_View_Backup.pdf"
+BRIEF_PDF = REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Two_Page_Brief.pdf"
+BACKUP_PDF = REPO_ROOT / "Deliverables" / "Moodle" / "Vitaly_Chait_Static_View_Backup.pdf"
 GOLDEN_PATH = REPO_ROOT / "Deliverables" / "golden_metrics.json"
 
 
@@ -177,6 +177,12 @@ def validate_final_pdfs() -> int:
             f"{opts['L01_A']['rolling_4wk_max_mean']:,.2f}",
             f"{opts['L04_A']['rolling_4wk_min_mean']:,.2f}",
             f"{opts['L04_A']['rolling_4wk_max_mean']:,.2f}",
+            "1,068",
+            "2,237",
+            "1,144",
+            "0.9923",
+            "conditional backup",
+            "06-22, 06-29, 08-24, 09-07",
         ]
     )
 
@@ -218,6 +224,11 @@ def validate_final_pdfs() -> int:
             f"{meta['pairwise_L01A_L04A']['shared_sep_L01_A_mean']:,.2f}",
             f"{meta['pairwise_L01A_L04A']['shared_late_L01_A_mean']:,.2f}",
             "1,472.67 (n=3)",
+            "1,068",
+            "2,237",
+            "1,144",
+            "0.9923",
+            "06-22, 06-29, 08-24, 09-07",
         ]
     )
 
