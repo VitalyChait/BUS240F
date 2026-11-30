@@ -456,6 +456,7 @@ def run_validation() -> int:
             "missing_weeks": missing_weeks,
             "missing_week_dates": missing_dates,
             "raw_sum": raw_sum,
+            "raw_per_cost": round_half_up(Decimal(raw_sum) / Decimal(cost)),
             "mean": mean,
             "median": median,
             "sd": sd,

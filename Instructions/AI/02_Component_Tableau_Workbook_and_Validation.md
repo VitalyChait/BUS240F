@@ -11,7 +11,7 @@ Create a rock-solid, fully populated Packaged Tableau Workbook (`Vitaly_Chait_Fi
    - **Purpose:** Baseline model verification required by Section 4 of the Data Dictionary & Starter Guide.
    - **Structure:** `Observation Status` on Rows (`Complete` = 184, `Missing` = 8), showing `Scheduled Weekly Records` (`COUNT([week_start])` = `192` total), `COUNT(Observed Passages)` (`184`), and `SUM(Observed Passages)` (`256,773` total passages across all 12 options).
 2. **`01b Option Cost & Completeness Audit`**
-   - **Purpose:** Verify all 12 candidate options (`Within Budget` sorted `ASC` by `MIN(Total Pilot Cost Usd)` so `True` appears above `False`; options sorted descending by fixed cost), single fixed 4-week cost (`MIN(Total Pilot Cost Usd)`), observed weeks (`COUNT(Observed Passages)` = 14..16), and scheduled rows (`16`).
+   - **Purpose:** Verify all 12 candidate options (`Within Budget` sorted `ASC` by `MIN(Total Pilot Cost Usd)` so `True` appears above `False`; options sorted descending by `AVG(Observed Passages)` matching Static View 1), single fixed 4-week cost (`MIN(Total Pilot Cost Usd)`), observed weeks (`COUNT(Observed Passages)` = 14..16), scheduled rows (`16`), raw sum (`SUM(Observed Passages)`), and unadjusted `Raw / Cost` (`SUM(Observed Passages) / MIN(Total Pilot Cost Usd)`).
 3. **`01c Representative Source Check (L01_A)`**
    - **Purpose:** Directly verify the starter guide's two benchmark rows for `L01_A`: week starting `2026-06-08` (`Complete`, `1,175` passages) and week starting `2026-06-29` (`Missing`, blank count).
 4. **`01d 12x16 Weekly Activity Matrix`**

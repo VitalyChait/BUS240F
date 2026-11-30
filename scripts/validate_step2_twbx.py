@@ -159,6 +159,10 @@ def validate_twbx() -> int:
         and all(
             c.find("calculation").attrib.get("class") == "tableau"
             and bool(c.find("calculation").attrib.get("formula", "").strip())
+            and (
+                "default-format" not in c.attrib
+                or (c.attrib["default-format"][0] in ("n", "c", "p") and ".1" not in c.attrib["default-format"])
+            )
             for c in calc_cols
         )
     )
@@ -201,6 +205,14 @@ def validate_twbx() -> int:
         if t_children != ["view", "style", "panes", "rows", "cols"]:
             c210_ok = False
             errors.append(f"2.10 {wname}: {t_children}")
+
+        # Verify all text-format values use valid Tableau prefixes (n, c, p) and never literal .1
+        for fmt_el in table.findall("./style/style-rule/format"):
+            if fmt_el.attrib.get("attr") == "text-format":
+                fval = fmt_el.attrib.get("value", "")
+                if not fval or fval[0] not in ("n", "c", "p") or ".1" in fval:
+                    c210_ok = False
+                    errors.append(f"2.10 {wname}: invalid Tableau text-format {fval!r}")
 
         view = table.find("view")
         assert view is not None

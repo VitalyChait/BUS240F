@@ -235,6 +235,9 @@ def validate_final_pdfs() -> int:
             "Week Median (Obs n=10-12)",
             "1,395.51",
             "1,340.50",
+            "Raw/Cost",
+            "1.17",
+            "1.12",
         ]
     )
 

@@ -35,6 +35,7 @@ CALC_MISSING_RECS = "[Calculation_2911717947329445895]"
 CALC_SHARED_9WK = "[Calculation_2911717947329445896]"
 CALC_LATE_4WK = "[Calculation_2911717947329445897]"
 CALC_L06B_TRIM = "[Calculation_2911717947329445898]"
+CALC_RAW_PER_COST = "[Calculation_2911717947329445899]"
 
 AFFORDABLE_OPTIONS = [
     "L01_A", "L02_A", "L02_B", "L03_A", "L03_B", "L04_A", "L06_A", "L06_B"
@@ -319,7 +320,7 @@ def build_workbook() -> None:
         {
             "caption": "Weekly CV",
             "datatype": "real",
-            "default-format": "0.00%",
+            "default-format": "p0.00%",
             "name": CALC_WEEKLY_CV,
             "role": "measure",
             "type": "quantitative",
@@ -392,6 +393,15 @@ def build_workbook() -> None:
                 'IF [option_id] = "L06_B" AND ([week_start] = #2026-07-06# OR [week_start] = #2026-08-17#) '
                 'THEN "Excluded L06_B Spike" ELSE "Included Week" END'
             ),
+        },
+        {
+            "caption": "Raw / Cost",
+            "datatype": "real",
+            "default-format": "n#,##0.00;-#,##0.00",
+            "name": CALC_RAW_PER_COST,
+            "role": "measure",
+            "type": "quantitative",
+            "formula": "SUM([observed_passages]) / MIN([total_pilot_cost_usd])",
         },
     ]
     for nc in new_calcs:
@@ -567,6 +577,13 @@ def build_workbook() -> None:
             "pivot": "key",
             "type": "nominal",
         },
+        f"[usr:{CALC_RAW_PER_COST.strip('[]')}:qk]": {
+            "column": CALC_RAW_PER_COST,
+            "derivation": "User",
+            "name": f"[usr:{CALC_RAW_PER_COST.strip('[]')}:qk]",
+            "pivot": "key",
+            "type": "quantitative",
+        },
     }
 
     CI_WITHIN_BUDGET = f"[none:{CALC_WITHIN_BUDGET.strip('[]')}:nk]"
@@ -580,6 +597,7 @@ def build_workbook() -> None:
     CI_SHARED_9WK = f"[none:{CALC_SHARED_9WK.strip('[]')}:nk]"
     CI_LATE_4WK = f"[none:{CALC_LATE_4WK.strip('[]')}:nk]"
     CI_L06B_TRIM = f"[none:{CALC_L06B_TRIM.strip('[]')}:nk]"
+    CI_RAW_PER_COST = f"[usr:{CALC_RAW_PER_COST.strip('[]')}:qk]"
 
     # Rebuild <datasource> preserving strict child ordering:
     # connection, aliases, column(s), column-instance(s), layout, style, semantic-values, object-graph
@@ -652,31 +670,35 @@ def build_workbook() -> None:
         [
             CALC_WITHIN_BUDGET, "[total_pilot_cost_usd]", "[option_id]",
             "[location_name]", "[window_id]", "[observed_passages]",
-            "[week_start]", CALC_SCHED_RECS,
+            "[week_start]", CALC_SCHED_RECS, CALC_RAW_PER_COST,
         ],
         [
             CI_WITHIN_BUDGET, "[none:option_id:nk]", "[none:location_name:nk]",
             "[none:window_id:nk]", "[min:total_pilot_cost_usd:qk]",
             "[cnt:observed_passages:qk]", CI_SCHED_RECS,
+            "[sum:observed_passages:qk]", "[avg:observed_passages:qk]", CI_RAW_PER_COST,
         ],
     )
     ws1b = build_worksheet(
         name="01b Option Cost & Completeness Audit",
-        title_text="01b Fixed 4-Week Pilot Cost & Completeness Audit (Budget Cap <= $18,000)",
+        title_text="01b Fixed 4-Week Pilot Cost, Raw Sum & Raw/Cost Completeness Audit (Budget Cap <= $18,000)",
         caption_text=(
-            "Options sorted by Within Budget status and fixed 4-week cost. Single 4-week fixed pilot commitment is read via MIN(Total Pilot Cost Usd) "
-            "so cost is never multiplied by 16 weekly rows (8 Affordable True, 4 Over-Budget False; Observed Weeks n = 14 to 16 out of 16 scheduled)."
+            "Mirrors Static View 1 Cost Audit Table: Single 4-week fixed pilot commitment is read via MIN(Total Pilot Cost Usd) so cost is never multiplied by 16 weekly rows "
+            "(8 Affordable True, 4 Over-Budget False; n = 14 to 16). Raw / Cost = SUM(Observed Passages) / MIN(Total Pilot Cost Usd) (unadjusted for missing n)."
         ),
         dep_columns=ws1b_cols,
         dep_instances=ws1b_cis,
         filters=[
             build_measure_names_filter(
-                ["[min:total_pilot_cost_usd:qk]", "[cnt:observed_passages:qk]", CI_SCHED_RECS]
+                [
+                    "[min:total_pilot_cost_usd:qk]", "[cnt:observed_passages:qk]",
+                    CI_SCHED_RECS, "[sum:observed_passages:qk]", CI_RAW_PER_COST,
+                ]
             )
         ],
         sorts=[
             build_computed_sort(CI_WITHIN_BUDGET, "[min:total_pilot_cost_usd:qk]", "ASC"),
-            build_computed_sort("[none:option_id:nk]", "[min:total_pilot_cost_usd:qk]", "DESC"),
+            build_computed_sort("[none:option_id:nk]", "[avg:observed_passages:qk]", "DESC"),
         ],
         rows_expr=(
             f"({fq(CI_WITHIN_BUDGET)} / ({fq('[none:option_id:nk]')} / "
@@ -689,8 +711,16 @@ def build_workbook() -> None:
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
             (fq(CI_SCHED_RECS), "n#,##0;-#,##0"),
+            (fq("[sum:observed_passages:qk]"), "n#,##0;-#,##0"),
+            (fq(CI_RAW_PER_COST), "n#,##0.00;-#,##0.00"),
         ],
-        cell_widths=[(fq("[:Measure Names]"), "170")],
+        cell_widths=[(fq("[:Measure Names]"), "76")],
+        header_widths=[
+            (fq(CI_WITHIN_BUDGET), "68"),
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
+        ],
     )
 
     # 3. Worksheet: 01c Representative Source Check (L01_A)
@@ -723,7 +753,8 @@ def build_workbook() -> None:
             (fq(CI_SCHED_RECS), "n#,##0;-#,##0"),
             (fq("[sum:observed_passages:qk]"), "n#,##0;-#,##0"),
         ],
-        cell_widths=[(fq("[:Measure Names]"), "180")],
+        cell_widths=[(fq("[:Measure Names]"), "155")],
+        header_widths=[(fq("[none:observation_status:nk]"), "120")],
     )
 
     # 3b. Worksheet: 01d 12x16 Weekly Activity Matrix (Mirrors Static View 1 Heatmap)
@@ -744,7 +775,7 @@ def build_workbook() -> None:
         title_text="01d 12x16 Historical Weekly Activity & Missingness Matrix (All 12 Options x 16 Weeks)",
         caption_text=(
             "Mirrors Static View 1 Matrix: All 12 options ranked by observed mean within Within Budget (True <= $18,000 above False) across all 16 Week Start Mondays (2026-06-08 to 2026-09-21). "
-            "Displays all 184 Complete counts (sum = 256,773) and leaves all 8 Missing cells naturally blank (never zero); tooltip includes Option Weekly Mean, Median, n, and Cost."
+            "Displays all 184 Complete counts (sum = 256,773) in high-contrast text and leaves all 8 Missing cells naturally blank (never zero); tooltip includes Option Weekly Mean, Median, n, and Cost."
         ),
         dep_columns=ws1d_cols,
         dep_instances=ws1d_cis,
@@ -761,7 +792,6 @@ def build_workbook() -> None:
         mark_class="Text",
         encodings=[
             ("text", fq("[sum:observed_passages:qk]")),
-            ("color", fq("[sum:observed_passages:qk]")),
             ("lod", fq("[avg:observed_passages:qk]")),
             ("lod", fq("[med:observed_passages:qk]")),
             ("lod", fq("[cnt:observed_passages:qk]")),
@@ -773,6 +803,13 @@ def build_workbook() -> None:
             (fq("[med:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
+        ],
+        cell_widths=[(fq("[none:week_start:ok]"), "66")],
+        header_widths=[
+            (fq(CI_WITHIN_BUDGET), "68"),
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
         ],
     )
 
@@ -804,9 +841,11 @@ def build_workbook() -> None:
         encodings=[("text", fq("[Multiple Values]"))],
         text_formats=[
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
-            (fq("[avg:observed_passages:qk]"), "n#,##0.1;-#,##0.1"),
-            (fq("[med:observed_passages:qk]"), "n#,##0.1;-#,##0.1"),
+            (fq("[avg:observed_passages:qk]"), "n#,##0.0;-#,##0.0"),
+            (fq("[med:observed_passages:qk]"), "n#,##0.0;-#,##0.0"),
         ],
+        cell_widths=[(fq("[none:week_start:ok]"), "66")],
+        header_widths=[(fq("[:Measure Names]"), "185")],
     )
 
     # 4. Worksheet: 02 Build the Decision
@@ -859,7 +898,13 @@ def build_workbook() -> None:
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
             (fq(CI_WEEKLY_SD), "n#,##0.00;-#,##0.00"),
-            (fq(CI_WEEKLY_CV), "0.00%"),
+            (fq(CI_WEEKLY_CV), "p0.00%"),
+        ],
+        header_widths=[
+            (fq(CI_WITHIN_BUDGET), "68"),
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
         ],
     )
 
@@ -918,11 +963,17 @@ def build_workbook() -> None:
             (fq("[avg:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
             (fq("[med:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
             (fq(CI_WEEKLY_SD), "n#,##0.00;-#,##0.00"),
-            (fq(CI_WEEKLY_CV), "0.00%"),
+            (fq(CI_WEEKLY_CV), "p0.00%"),
             (fq("[min:observed_passages:qk]"), "n#,##0;-#,##0"),
             (fq("[max:observed_passages:qk]"), "n#,##0;-#,##0"),
         ],
-        cell_widths=[(fq("[:Measure Names]"), "95")],
+        cell_widths=[(fq("[:Measure Names]"), "65")],
+        header_widths=[
+            (fq(CI_WITHIN_BUDGET), "68"),
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
+        ],
     )
 
     # 6. Worksheet: 03 Weekly Trajectory & Outliers
@@ -1010,6 +1061,11 @@ def build_workbook() -> None:
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
         ],
+        header_widths=[
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
+        ],
     )
 
     # 8. Worksheet: 04b Pairwise L01_A vs L04_A (12 Wk)
@@ -1056,6 +1112,11 @@ def build_workbook() -> None:
             (fq("[med:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
+        ],
+        header_widths=[
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
         ],
     )
 
@@ -1104,6 +1165,11 @@ def build_workbook() -> None:
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
         ],
+        header_widths=[
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
+        ],
     )
 
     # 10. Worksheet: 04d Shared 9-Wk All-Options Audit
@@ -1150,6 +1216,11 @@ def build_workbook() -> None:
             (fq("[med:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
+        ],
+        header_widths=[
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
         ],
     )
 
@@ -1198,6 +1269,11 @@ def build_workbook() -> None:
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
         ],
+        header_widths=[
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
+        ],
     )
 
     # 12. Worksheet: 04f L06_B Spike-Trimmed Check
@@ -1244,6 +1320,11 @@ def build_workbook() -> None:
             (fq("[med:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
             (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
             (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
+        ],
+        header_widths=[
+            (fq("[none:option_id:nk]"), "58"),
+            (fq("[none:location_name:nk]"), "105"),
+            (fq("[none:window_id:nk]"), "58"),
         ],
     )
 

@@ -763,7 +763,7 @@ def build_static_backup(golden: dict, wa_df: pd.DataFrame) -> None:
     all_cell_sum = golden["metadata"]["overall_cell_summary"]
 
     # Matrix box (12 option rows + 2 weekly summary rows, mirrored in .twbx Sheets 01d & 01e)
-    mat_h = 274.0
+    mat_h = 278.0
     c.setFillColor(colors.white)
     c.setStrokeColor(BORDER)
     c.roundRect(margin_x, y - mat_h, content_w, mat_h, 4, fill=1, stroke=1)
@@ -784,7 +784,7 @@ def build_static_backup(golden: dict, wa_df: pd.DataFrame) -> None:
     right_tot_w = r_obs_w + r_wk_w
     cell_w = (content_w - 16 - left_col_w - right_tot_w) / 16.0
     top_hdr_y = y - 33.5
-    row_h = (mat_h - 42.0) / 15.2
+    row_h = 15.0
 
     # Week & Right-Summary column headers
     c.setFillColor(NAVY)
@@ -801,7 +801,8 @@ def build_static_backup(golden: dict, wa_df: pd.DataFrame) -> None:
     pivot = wa_df.set_index(["option_id", "week_start"])
     for r_idx, oid in enumerate(ALL_ORDER):
         o = golden["options"][oid]
-        ry = top_hdr_y - (r_idx + 1) * row_h - 3.0
+        budget_gap = 3.2 if r_idx >= 8 else 0.0
+        ry = top_hdr_y - (r_idx + 1) * row_h - 3.0 - budget_gap
         c.setFillColor(DARK_TEXT if o["within_budget"] else MUTED)
         c.setFont("Helvetica-Bold" if oid in ("L01_A", "L04_A", "L06_B") else "Helvetica", 6.1)
         c.drawString(margin_x + 8, ry - 8.7, f"{oid} {o['location_name']} ({'OK' if o['within_budget'] else '>$18k'})")
@@ -836,18 +837,24 @@ def build_static_backup(golden: dict, wa_df: pd.DataFrame) -> None:
         c.drawCentredString(rx_obs + r_obs_w / 2, ry - 8.7, f"{o['obs_weeks']}/16")
         c.drawCentredString(rx_wk + r_wk_w / 2, ry - 8.7, f"{o['mean']:,.2f} | {o['median']:,.2f}")
 
-    # Divider line before Weekly Date Summary Rows
-    sum_div_y = top_hdr_y - 13 * row_h - 3.5
-    c.setStrokeColor(NAVY)
-    c.setLineWidth(0.8)
-    c.line(margin_x + 6, sum_div_y + row_h - 1.0, margin_x + content_w - 6, sum_div_y + row_h - 1.0)
+    # Red divider line centered between L03_A (OK, r_idx=7) and L05_B (>$18k, r_idx=8)
+    red_div_y = top_hdr_y - 9 * row_h - 4.3
+    c.setStrokeColor(RED_ACCENT)
+    c.setLineWidth(1.1)
+    c.line(margin_x + 6, red_div_y, margin_x + content_w - 6, red_div_y)
+
+    # Black divider line centered between L04_B (r_idx=11) and Week Mean summary row (s_idx=0)
+    black_div_y = top_hdr_y - 13 * row_h - 7.5
+    c.setStrokeColor(colors.black)
+    c.setLineWidth(1.1)
+    c.line(margin_x + 6, black_div_y, margin_x + content_w - 6, black_div_y)
 
     summary_rows = [
         ("Week Mean (Obs n=10-12)", "wk_mean_1dp", colors.HexColor("#EEF4FA"), f"{all_cell_sum['obs_cells']}/192", f"{all_cell_sum['wk_mean_2dp']:,.2f} (All-Cell Mean)"),
         ("Week Median (Obs n=10-12)", "wk_median_1dp", colors.HexColor("#F8FAFC"), "n=10-12", f"{all_cell_sum['wk_median_2dp']:,.2f} (All-Cell Med)"),
     ]
     for s_idx, (s_lbl, s_key, s_bg, r1_txt, r2_txt) in enumerate(summary_rows):
-        s_ry = top_hdr_y - (13 + s_idx) * row_h - 5.5
+        s_ry = top_hdr_y - (13 + s_idx) * row_h - 9.8
         c.setFillColor(s_bg)
         c.rect(margin_x + 6, s_ry - row_h + 1.2, content_w - 12, row_h - 1.2, fill=1, stroke=0)
         c.setFillColor(NAVY)
@@ -867,36 +874,40 @@ def build_static_backup(golden: dict, wa_df: pd.DataFrame) -> None:
         c.drawCentredString(rx_obs + r_obs_w / 2, s_ry - 8.5, r1_txt)
         c.drawCentredString(rx_wk + r_wk_w / 2, s_ry - 8.5, r2_txt)
 
-    y -= (mat_h + 9)
+    y -= (mat_h + 8)
 
-    # Bottom: Global Model Verification Strip + 12-Option Fixed Cost Audit Table
+    # Bottom: Global Model Verification Strip + 12-Option Fixed Cost Audit Table (with Raw/Cost)
     c.setFillColor(CALLOUT_BG)
     c.setStrokeColor(BLUE)
-    c.roundRect(margin_x, y - 23, content_w, 23, 3, fill=1, stroke=1)
+    c.roundRect(margin_x, y - 22, content_w, 22, 3, fill=1, stroke=1)
     c.setFillColor(NAVY)
-    c.setFont("Helvetica-Bold", 7.25)
+    c.setFont("Helvetica-Bold", 6.85)
     c.drawString(
         margin_x + 8,
-        y - 14.5,
-        "Model Verification Totals:  Candidate Options = 12 (8 Affordable <= $18,000, 4 Over-Budget)  |  Scheduled Weekly Rows = 192  |  Complete = 184 (Sum = 256,773)  |  Missing = 8 (Blank/Null)",
+        y - 14.0,
+        "Model Verification Totals: Options = 12 (8 <= $18,000, 4 Over) | Rows = 192 | Complete = 184 (Sum = 256,773) | Missing = 8 (Blank) | Note: Raw/Cost = Raw Sum / 4-Wk Cost (unadjusted for n=14-16)",
     )
-    y -= 30
+    y -= 28
 
-    t_cols = [50, 82, 34, 88, 60, 56, 48, 46, 62, 206]
-    t_hdrs = ["Option ID", "Location Name", "Win", "Operating Window", "4-Wk Cost", "Budget <=$18k", "Obs (n)", "Sched", "Raw Sum", "Missing Week Dates (Excluded)"]
-    tr_h = 13.3
+    t_cols = [46, 76, 26, 84, 52, 54, 38, 34, 50, 48, 224]
+    t_hdrs = ["Option ID", "Location Name", "Win", "Operating Window", "4-Wk Cost", "Budget <=$18k", "Obs (n)", "Sched", "Raw Sum", "Raw/Cost", "Missing Week Dates (Excluded)"]
+    tr_h = 13.2
     c.setFillColor(NAVY)
     c.rect(margin_x, y - tr_h, content_w, tr_h, fill=1, stroke=0)
     c.setFillColor(colors.white)
-    c.setFont("Helvetica-Bold", 6.8)
+    c.setFont("Helvetica-Bold", 6.65)
     cx = margin_x
     for h_txt, cw in zip(t_hdrs, t_cols):
-        c.drawCentredString(cx + cw / 2, y - 9.5, h_txt)
+        c.drawCentredString(cx + cw / 2, y - 9.4, h_txt)
         cx += cw
     y -= tr_h
 
     for idx, oid in enumerate(ALL_ORDER):
         o = golden["options"][oid]
+        if idx == 8:
+            c.setStrokeColor(RED_ACCENT)
+            c.setLineWidth(1.0)
+            c.line(margin_x, y, margin_x + content_w, y)
         c.setFillColor(LIGHT_BG if idx % 2 == 1 else colors.white)
         c.rect(margin_x, y - tr_h, content_w, tr_h, fill=1, stroke=0)
         if oid == "L01_A":
@@ -908,20 +919,21 @@ def build_static_backup(golden: dict, wa_df: pd.DataFrame) -> None:
         vals = [
             oid, o["location_name"], o["window_id"], o["operating_window_label"],
             f"${o['total_pilot_cost_usd']:,}", "True" if o["within_budget"] else "False",
-            str(o["obs_weeks"]), "16", f"{o['raw_sum']:,}", miss_str,
+            str(o["obs_weeks"]), "16", f"{o['raw_sum']:,}", f"{o['raw_per_cost']:.2f}", miss_str,
         ]
         c.setFillColor(DARK_TEXT if o["within_budget"] else MUTED)
-        c.setFont("Helvetica-Bold" if oid in ("L01_A", "L04_A", "L06_B") else "Helvetica", 6.7)
+        c.setFont("Helvetica-Bold" if oid in ("L01_A", "L04_A", "L06_B") else "Helvetica", 6.6)
         cx = margin_x
         for c_idx, (v_txt, cw) in enumerate(zip(vals, t_cols)):
             if c_idx in (0, 2, 5, 6, 7):
-                c.drawCentredString(cx + cw / 2, y - 9.5, v_txt)
-            elif c_idx in (4, 8):
-                c.drawRightString(cx + cw - 5, y - 9.5, v_txt)
+                c.drawCentredString(cx + cw / 2, y - 9.4, v_txt)
+            elif c_idx in (4, 8, 9):
+                c.drawRightString(cx + cw - 5, y - 9.4, v_txt)
             else:
-                c.drawString(cx + 5, y - 9.5, v_txt)
+                c.drawString(cx + 5, y - 9.4, v_txt)
             cx += cw
         c.setStrokeColor(colors.HexColor("#E2E8F0"))
+        c.setLineWidth(0.4)
         c.line(margin_x, y - tr_h, margin_x + content_w, y - tr_h)
         y -= tr_h
 
