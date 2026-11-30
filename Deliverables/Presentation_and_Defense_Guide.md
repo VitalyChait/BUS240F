@@ -27,7 +27,7 @@ We evaluated **12 candidate options** across six fictional locations and two equ
 Our overall recommendation is to authorize **`L01_A` (Cedar Walk, Morning Window A)** as our single primary choice to maximize passerby exposure within budget. **`L04_A` (Birch Arcade, Window A)** is our closest alternative and conditional backup if management prefers steadier week-to-week staffing and modest cost savings over peak foot traffic, whereas **`L06_B` (Aspen Court, Window B)** relies on isolated summer surges and lower-cost sites sacrifice substantial traffic."
 
 ### Minute 1:00–2:15 — Data Model Verification & Measurement Boundaries
-*(Cue: Static View 1 / Sheets `01 Verify the Model`, `01b Option Cost & Completeness Audit`, `01c Representative Source Check (L01_A)`)*
+*(Cue: Static View 1 / Sheets `01 Verify the Model`, `01b Option Cost & Completeness Audit`, `01c Representative Source Check (L01_A)`, `01d 12x16 Weekly Activity Matrix`, `01e Weekly Date Mean & Median`)*
 
 "Before comparing sites, we audited the fixed `BUS240F_Final_Project_Starter.twbx` relational model linking `Candidate_Options.csv` (12 rows) to `Weekly_Activity.csv` on `option_id`.
 

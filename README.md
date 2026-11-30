@@ -29,7 +29,7 @@ Advise a fictional retailer on authorizing **one affordable location and operati
 ## Deliverables
 
 ### Final Three-File Submission Package (`Deliverables/Moodle/`)
-- **`Deliverables/Moodle/Vitaly_Chait_Final_Project_Workbook.twbx`** — Packaged Tableau workbook (`12` worksheets) covering model/completeness audits, cost & KPI tables, distribution/box plots, and sensitivity views.
+- **`Deliverables/Moodle/Vitaly_Chait_Final_Project_Workbook.twbx`** — Packaged Tableau workbook (`14` worksheets) covering model/completeness audits (`01`–`01e`, including the `12x16` weekly activity matrix and weekly date Mean/Median summary), cost & KPI tables (`02`–`02b`), weekly trajectories (`03`), and sensitivity views (`04`–`04f`).
 - **`Deliverables/Moodle/Vitaly_Chait_Two_Page_Brief.pdf`** — Strictly `2`-page executive decision brief covering the conditional recommendation, primary comparison hierarchy, 12-option baseline table, sensitivity synthesis, snapshot vs. unobserved limits, verification notes, AI disclosure, and decision triggers.
 - **`Deliverables/Moodle/Vitaly_Chait_Static_View_Backup.pdf`** — Strictly `4`-page landscape standalone backup of all decisive views, readable without Tableau.
 

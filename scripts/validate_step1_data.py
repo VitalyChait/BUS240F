@@ -632,6 +632,25 @@ def run_validation() -> int:
         },
     }
 
+    # Date-column (each Week Start Monday) Weekly Mean & Median across observed options
+    date_column_summaries: dict[str, dict[str, Any]] = {}
+    for w_str in all_weeks_sorted:
+        w_vals = [int(x) for x in full_piv.loc[w_str].dropna().tolist()]
+        w_mean_1 = float(Decimal(sum(w_vals) / Decimal(len(w_vals))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+        w_med_raw = float(np.median(w_vals))
+        w_med_1 = float(Decimal(str(w_med_raw)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+        date_column_summaries[w_str] = {
+            "obs_options": len(w_vals),
+            "wk_mean_1dp": w_mean_1,
+            "wk_median_1dp": w_med_1,
+        }
+    all_comp_vals = [int(x) for x in comp_df["observed_passages"].tolist()]
+    overall_cell_summary = {
+        "obs_cells": len(all_comp_vals),
+        "wk_mean_2dp": round_half_up(Decimal(sum(all_comp_vals)) / Decimal(len(all_comp_vals))),
+        "wk_median_2dp": round_half_up(float(np.median(all_comp_vals))),
+    }
+
     ext_checks = [
         ("L04_A.shared_8wk_nonspike_mean", options_out["L04_A"]["shared_8wk_nonspike_mean"], 1497.13),
         ("L06_B.shared_8wk_nonspike_mean", options_out["L06_B"]["shared_8wk_nonspike_mean"], 1428.25),
@@ -705,6 +724,8 @@ def run_validation() -> int:
             "pairwise_L01A_L04A": pairwise_12wk,
             "window_b_vs_a_by_location": win_b_vs_a,
             "missing_cross_window_diagnostics": missing_cross_window,
+            "date_column_summaries": date_column_summaries,
+            "overall_cell_summary": overall_cell_summary,
         },
         "options": options_out,
     }

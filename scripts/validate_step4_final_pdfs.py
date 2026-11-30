@@ -229,6 +229,12 @@ def validate_final_pdfs() -> int:
             "1,144",
             "0.9923",
             "06-22, 06-29, 08-24, 09-07",
+            "1,322.6",
+            "1,552.8",
+            "Week Mean (Obs n=10-12)",
+            "Week Median (Obs n=10-12)",
+            "1,395.51",
+            "1,340.50",
         ]
     )
 
@@ -243,6 +249,8 @@ def validate_final_pdfs() -> int:
         "1,516.67",
         "same 3 September weeks",
         "2-week pre-trial",
+        "(/5d)",
+        "Day Avg",
     ]
     bad_claims = [c for c in bad_phrases if c in brief_text or c in backup_text]
     c44 = len(miss_brief) == 0 and len(miss_backup) == 0 and len(bad_claims) == 0

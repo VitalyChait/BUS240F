@@ -223,6 +223,93 @@
           }
         }
       }
+    },
+    "date_column_summaries": {
+      "2026-06-08": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1322.6,
+        "wk_median_1dp": 1266.0
+      },
+      "2026-06-15": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1400.4,
+        "wk_median_1dp": 1335.0
+      },
+      "2026-06-22": {
+        "obs_options": 11,
+        "wk_mean_1dp": 1440.5,
+        "wk_median_1dp": 1477.0
+      },
+      "2026-06-29": {
+        "obs_options": 11,
+        "wk_mean_1dp": 1361.5,
+        "wk_median_1dp": 1264.0
+      },
+      "2026-07-06": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1552.8,
+        "wk_median_1dp": 1429.0
+      },
+      "2026-07-13": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1449.3,
+        "wk_median_1dp": 1417.5
+      },
+      "2026-07-20": {
+        "obs_options": 11,
+        "wk_mean_1dp": 1314.0,
+        "wk_median_1dp": 1011.0
+      },
+      "2026-07-27": {
+        "obs_options": 11,
+        "wk_mean_1dp": 1359.5,
+        "wk_median_1dp": 1383.0
+      },
+      "2026-08-03": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1428.1,
+        "wk_median_1dp": 1527.5
+      },
+      "2026-08-10": {
+        "obs_options": 11,
+        "wk_mean_1dp": 1344.7,
+        "wk_median_1dp": 1353.0
+      },
+      "2026-08-17": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1426.3,
+        "wk_median_1dp": 1276.5
+      },
+      "2026-08-24": {
+        "obs_options": 10,
+        "wk_mean_1dp": 1417.1,
+        "wk_median_1dp": 1387.0
+      },
+      "2026-08-31": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1340.4,
+        "wk_median_1dp": 1348.5
+      },
+      "2026-09-07": {
+        "obs_options": 11,
+        "wk_mean_1dp": 1339.9,
+        "wk_median_1dp": 1212.0
+      },
+      "2026-09-14": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1489.2,
+        "wk_median_1dp": 1414.0
+      },
+      "2026-09-21": {
+        "obs_options": 12,
+        "wk_mean_1dp": 1327.8,
+        "wk_median_1dp": 1350.0
+      }
+    },
+    "overall_cell_summary": {
+      "obs_cells": 184,
+      "wk_mean_2dp": 1395.51,
+      "wk_median_2dp": 1340.5
     }
   },
   "options": {

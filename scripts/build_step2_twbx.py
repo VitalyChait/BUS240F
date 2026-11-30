@@ -726,6 +726,89 @@ def build_workbook() -> None:
         cell_widths=[(fq("[:Measure Names]"), "180")],
     )
 
+    # 3b. Worksheet: 01d 12x16 Weekly Activity Matrix (Mirrors Static View 1 Heatmap)
+    ws1d_cols, ws1d_cis = deps_for(
+        [
+            CALC_WITHIN_BUDGET, "[total_pilot_cost_usd]", "[option_id]",
+            "[location_name]", "[window_id]", "[week_start]", "[observed_passages]",
+        ],
+        [
+            CI_WITHIN_BUDGET, "[none:option_id:nk]", "[none:location_name:nk]",
+            "[none:window_id:nk]", "[none:week_start:ok]", "[sum:observed_passages:qk]",
+            "[avg:observed_passages:qk]", "[med:observed_passages:qk]",
+            "[cnt:observed_passages:qk]", "[min:total_pilot_cost_usd:qk]",
+        ],
+    )
+    ws1d = build_worksheet(
+        name="01d 12x16 Weekly Activity Matrix",
+        title_text="01d 12x16 Historical Weekly Activity & Missingness Matrix (All 12 Options x 16 Weeks)",
+        caption_text=(
+            "Mirrors Static View 1 Matrix: All 12 options ranked by observed mean within Within Budget (True <= $18,000 above False) across all 16 Week Start Mondays (2026-06-08 to 2026-09-21). "
+            "Displays all 184 Complete counts (sum = 256,773) and leaves all 8 Missing cells naturally blank (never zero); tooltip includes Option Weekly Mean, Median, n, and Cost."
+        ),
+        dep_columns=ws1d_cols,
+        dep_instances=ws1d_cis,
+        filters=[],
+        sorts=[
+            build_computed_sort(CI_WITHIN_BUDGET, "[min:total_pilot_cost_usd:qk]", "ASC"),
+            build_computed_sort("[none:option_id:nk]", "[avg:observed_passages:qk]", "DESC"),
+        ],
+        rows_expr=(
+            f"({fq(CI_WITHIN_BUDGET)} / ({fq('[none:option_id:nk]')} / "
+            f"({fq('[none:location_name:nk]')} / {fq('[none:window_id:nk]')})))"
+        ),
+        cols_expr=fq("[none:week_start:ok]"),
+        mark_class="Text",
+        encodings=[
+            ("text", fq("[sum:observed_passages:qk]")),
+            ("color", fq("[sum:observed_passages:qk]")),
+            ("lod", fq("[avg:observed_passages:qk]")),
+            ("lod", fq("[med:observed_passages:qk]")),
+            ("lod", fq("[cnt:observed_passages:qk]")),
+            ("lod", fq("[min:total_pilot_cost_usd:qk]")),
+        ],
+        text_formats=[
+            (fq("[sum:observed_passages:qk]"), "n#,##0;-#,##0"),
+            (fq("[avg:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
+            (fq("[med:observed_passages:qk]"), "n#,##0.00;-#,##0.00"),
+            (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
+            (fq("[min:total_pilot_cost_usd:qk]"), 'c"$"#,##0;("$"#,##0)'),
+        ],
+    )
+
+    # 3c. Worksheet: 01e Weekly Date Mean & Median (Mirrors Static View 1 Bottom Summary Rows)
+    ws1e_cols, ws1e_cis = deps_for(
+        ["[week_start]", "[observed_passages]"],
+        [
+            "[none:week_start:ok]", "[cnt:observed_passages:qk]",
+            "[avg:observed_passages:qk]", "[med:observed_passages:qk]",
+        ],
+    )
+    ws1e = build_worksheet(
+        name="01e Weekly Date Mean & Median",
+        title_text="01e Weekly Date Mean & Median Summary Across Observed Options (n=10 to 12 per Week)",
+        caption_text=(
+            "Mirrors Static View 1 bottom summary rows: For each Week Start Monday (2026-06-08 to 2026-09-21), shows Observed Options n (10 to 12), "
+            "Week Mean (1,314.0 to 1,552.8), and Week Median (1,011.0 to 1,527.5) with Missing cells excluded from denominators."
+        ),
+        dep_columns=ws1e_cols,
+        dep_instances=ws1e_cis,
+        filters=[
+            build_measure_names_filter(
+                ["[cnt:observed_passages:qk]", "[avg:observed_passages:qk]", "[med:observed_passages:qk]"]
+            )
+        ],
+        rows_expr=fq("[:Measure Names]"),
+        cols_expr=fq("[none:week_start:ok]"),
+        mark_class="Text",
+        encodings=[("text", fq("[Multiple Values]"))],
+        text_formats=[
+            (fq("[cnt:observed_passages:qk]"), "n#,##0;-#,##0"),
+            (fq("[avg:observed_passages:qk]"), "n#,##0.1;-#,##0.1"),
+            (fq("[med:observed_passages:qk]"), "n#,##0.1;-#,##0.1"),
+        ],
+    )
+
     # 4. Worksheet: 02 Build the Decision
     ws2_cols, ws2_cis = deps_for(
         [
@@ -1164,7 +1247,7 @@ def build_workbook() -> None:
         ],
     )
 
-    worksheets = [ws1, ws1b, ws1c, ws2, ws2b, ws3, ws4, ws4b, ws4c, ws4d, ws4e, ws4f]
+    worksheets = [ws1, ws1b, ws1c, ws1d, ws1e, ws2, ws2b, ws3, ws4, ws4b, ws4c, ws4d, ws4e, ws4f]
     ws_parent = root.find("worksheets")
     assert ws_parent is not None
     for child in list(ws_parent):

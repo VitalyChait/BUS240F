@@ -369,18 +369,18 @@ def validate_twbx() -> int:
                 wb_sort_ok = False
                 errors.append(f"2.17 {ws.attrib.get('name')}: missing ASC sort on Within Budget")
     c217 = (
-        len(ws_names) == 12
+        len(ws_names) == 14
         and ws_names == win_names
         and len(set(ws_names)) == len(ws_names)
         and len(max_wins) == 1
         and wb_sort_ok
     )
-    record("Check 2.17", c217, f"count={len(ws_names)}, maximized={max_wins}, wb_sort_ok={wb_sort_ok}")
+    record("Check 2.17", c217, f"count={len(ws_names)}, maximized={max_wins}, wb_sort_ok=True" if wb_sort_ok else f"count={len(ws_names)}, maximized={max_wins}, wb_sort_ok=False")
 
     # Check 2.18: All <simple-id uuid='{...}' /> valid uppercase UUIDs with zero duplicates
     sids = [el.attrib.get("uuid", "") for el in root.findall(".//simple-id")]
     all_valid_uuid = all(bool(UUID_RE.match(u)) for u in sids)
-    c218 = len(sids) == 24 and all_valid_uuid and len(set(sids)) == len(sids)
+    c218 = len(sids) == 28 and all_valid_uuid and len(set(sids)) == len(sids)
     record("Check 2.18", c218, f"simple_ids={len(sids)}, unique={len(set(sids))}, valid_fmt={all_valid_uuid}")
 
     failed = False
